@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#00078f">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="APK Pro">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<title>APK Pro · oefenen voor het keuzedeel APK</title>
+<meta name="claude:search" content="Oefenpagina voor het MBO-keuzedeel Voorbereiding op APK (K0737). Studenten beantwoorden meerkeuzevragen A, B of C over APK-regelgeving, in rondes van 20 willekeurige vragen met directe uitleg, herhalen van foute vragen en een voortgangsoverzicht, of als proefexamen van 36 vragen in 60 minuten met cesuur 70 procent. Blauwe kopband met het schoolgebouw en het Car Academy-logo, gele kentekenplaat-accenten en een vraagkaart als keuringsrapport. 150 oefenvragen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE everyday: leren voor een examen, helder, verzorgd, schoolhuisstijl
+   IDEA het APK-keuringsrapport op Summa-papier: gele kentekenplaat als nummerbord, blauw als de school
+   PICTURE de vraagkaart zelf, groot, met voortgangsbalk, A/B/C-knoppen en live score; kopband met schoolfoto en logo
+   COLOUR Summa-blauw #00078f dominant, plaatgeel accent, wit papier op lichtblauwgrijze grond; groen goed, rood fout
+   TYPE Barlow Condensed (bord-letters) + Barlow
+   LAYOUT compacte blauwe kop (logo, titel, modus | foto); kaart links, nieuwe-ronde-paneel rechts; telefoon: foto, titel, kaart, paneel */
+:root{color-scheme:light dark;--bg:light-dark(#f2f4fa,#0c0e1d);--ink:light-dark(#11142b,#eef0fb);--paper:light-dark(#ffffff,#161a33);--line:light-dark(#dde1ee,#2a2f52);--soft:light-dark(#555b78,#a7acca);--plate:#f5c400;--plateink:#111;--summa:#00078f;--blue:light-dark(#00078f,#8f96ff);--tint:light-dark(#e9ebff,#1d2250);--ok:light-dark(#127a45,#4cd08a);--bad:light-dark(#c42218,#ff6f65);--okbg:light-dark(#e4f5ec,#123223);--badbg:light-dark(#fce6e4,#3a1715)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--plate);outline-offset:2px}
+.top{background:var(--summa);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+.topin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42%);max-width:1400px;margin:0 auto}
+.toptext{padding:22px max(3vw,16px) 0 max(5vw,16px);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:16px}
+.brand img{width:96px;height:96px;flex:none;filter:drop-shadow(0 3px 8px rgba(0,0,0,.4))}
+.plate{display:inline-flex;align-items:stretch;border:2px solid var(--plateink);border-radius:6px;overflow:hidden;font-family:"Barlow Condensed",sans-serif;font-weight:700;background:var(--plate);color:var(--plateink)}
+.plate b{background:var(--summa);color:#fff;padding:1px 6px;font-size:12px;display:flex;align-items:flex-end}
+.plate span{padding:0 9px;font-size:19px;letter-spacing:.04em}
+.school{font-weight:600;font-size:15px;color:#d7dbff;margin-top:5px}
+h1{font-size:clamp(32px,4.2vw,48px);text-wrap:balance;margin-top:6px}
+.lead{margin:12px 0 0;max-width:58ch;font-size:17px;color:#dfe2ff}
+.modes{display:flex;flex-wrap:wrap;gap:4px}
+.mode{background:rgba(255,255,255,.08);border:0;padding:11px 18px 10px;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:20px;min-height:46px;color:#fff;border-radius:10px 10px 0 0}
+.mode small{font-family:Barlow,sans-serif;font-weight:500;font-size:14px;opacity:.8;margin-left:6px}
+.mode:hover{background:rgba(255,255,255,.16)}
+.mode[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.photo{position:relative;margin:0;min-height:250px}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 64%}
+.photo::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--summa) 0,rgba(0,7,143,0) 26%)}
+.photo figcaption{position:absolute;z-index:2;right:12px;bottom:12px;font-size:13px;background:rgba(0,7,143,.85);color:#fff;padding:2px 9px;border-radius:4px}
+.main{padding:28px max(5vw,16px) 64px}
+.wrap{max-width:1240px;margin:0 auto}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,34px);box-shadow:0 1px 2px rgba(10,15,60,.06),0 8px 24px -12px rgba(10,15,60,.18)}
+.prog{height:8px;background:var(--tint);border-radius:4px;overflow:hidden;margin:-4px 0 18px}
+.prog span{display:block;height:100%;background:var(--plate);border-radius:4px;transition:width .3s}
+.meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:18px;color:var(--soft);font-size:15px}
+.num{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:20px;background:var(--plate);color:var(--plateink);border:2px solid var(--plateink);border-radius:6px;padding:0 10px;white-space:nowrap}
+.tag{background:var(--tint);color:var(--blue);border-radius:999px;padding:3px 12px;white-space:nowrap;font-weight:600;font-size:14px}
+.score{margin-left:auto;display:flex;gap:10px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.score .g{color:var(--ok)}.score .f{color:var(--bad)}
+.timer{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink);white-space:nowrap;background:var(--tint);padding:3px 12px;border-radius:999px}
+.timer.low{color:#fff;background:var(--bad)}
+.q{font-size:clamp(20px,2.3vw,24px);line-height:1.38;font-weight:500;margin:0 0 6px}
+.data{background:var(--tint);border-radius:8px;padding:10px 14px;margin:12px 0 4px;font-variant-numeric:tabular-nums;white-space:pre-line;font-weight:600}
+.opts{display:grid;gap:10px;margin:22px 0 0}
+.opt{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:9px 14px 9px 9px;min-height:60px;font-size:17px;transition:border-color .15s,background .15s,transform .15s}
+.opt:hover:not(:disabled){border-color:var(--blue);background:var(--tint)}
+.opt:active:not(:disabled){transform:scale(.99)}
+.opt .l{width:42px;height:42px;border-radius:8px;display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:21px;background:var(--tint);color:var(--blue)}
+.opt .mk{font-weight:700;font-size:14px;white-space:nowrap}
+.opt.sel{border-color:var(--blue);background:var(--tint)}
+.opt.sel .l{background:var(--summa);color:#fff}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.ok .l{background:var(--ok);color:#fff}.opt.ok .mk{color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt.bad .l{background:var(--bad);color:#fff}.opt.bad .mk{color:var(--bad)}
+.opt.dim{opacity:.55}
+.opt:disabled{cursor:default;color:var(--ink)}
+.fb{margin-top:18px;border-radius:12px;padding:16px 18px}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+.fb h3{font-size:23px;margin-bottom:4px}
+.fb.ok h3{color:var(--ok)}.fb.bad h3{color:var(--bad)}
+.fb p{margin:4px 0}
+a{color:var(--blue);text-underline-offset:3px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:24px}
+.btn{min-height:46px;padding:8px 22px;border-radius:10px;border:2px solid var(--line);background:var(--paper);font-weight:600}
+.btn:hover:not(:disabled){border-color:var(--blue)}
+.btn.pri{background:var(--summa);border-color:var(--summa);color:#fff}
+.btn.pri:hover{background:#1a22b8}
+.btn.yel{background:var(--plate);border-color:var(--plateink);color:var(--plateink)}
+.btn:disabled{opacity:.4;cursor:default}
+.keys{color:var(--soft);font-size:14px}
+.strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.cell{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--paper);font-size:13px;display:grid;place-items:center;padding:0;font-variant-numeric:tabular-nums;font-weight:600}
+.cell.cur{border:2px solid var(--blue);color:var(--blue)}
+.cell.done{background:var(--tint)}
+.cell.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.cell.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.side{display:grid;gap:18px}
+.side h2{font-size:24px;margin-bottom:4px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+.box p{margin:6px 0;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 14px}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;font-size:14px;min-height:36px;text-align:left}
+.chip:hover{border-color:var(--blue)}
+.chip[aria-pressed=true]{background:var(--summa);border-color:var(--summa);color:#fff}
+.box .btn{width:100%}
+.hist{margin:8px 0 0;padding:0;list-style:none;font-size:15px}
+.hist li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:7px 0}
+.hist li:last-child{border:0}
+.hist span{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.note{color:var(--soft);font-size:14px}
+.res{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px 32px;align-items:center}
+.ring{--p:0;width:168px;height:168px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--tint) 0)}
+.ring div{width:132px;height:132px;border-radius:50%;background:var(--paper);display:grid;place-items:center;text-align:center}
+.ring b{font-family:"Barlow Condensed",sans-serif;font-size:52px;line-height:1}
+.ring small{display:block;color:var(--soft);font-size:13px}
+.verdict{display:inline-block;padding:4px 12px;border-radius:6px;font-weight:700;color:#fff;margin-top:8px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.figs div{border-top:2px solid var(--ink);padding-top:6px;font-size:15px;color:var(--soft)}
+.figs b{display:block;font-size:28px;font-family:"Barlow Condensed",sans-serif;color:var(--ink)}
+.bars{display:grid;gap:9px;margin:12px 0 4px}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3.5em;gap:12px;align-items:center;font-size:15px}
+.bar i{display:block;height:10px;background:var(--tint);border-radius:5px;overflow:hidden}
+.bar i span{display:block;height:100%;background:var(--summa)}
+:root[data-theme=dark] .bar i span{background:var(--blue)}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sec{margin:26px 0 12px;font-size:26px}
+.review{display:grid;gap:12px}
+.rv{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}
+.rv p{margin:4px 0}
+.mastery{display:flex;align-items:baseline;gap:8px;margin:8px 0 4px}
+.mastery b{font-family:"Barlow Condensed",sans-serif;font-size:40px;line-height:1}
+.mbar{height:10px;background:var(--tint);border-radius:5px;overflow:hidden;margin:6px 0 12px}
+.mbar span{display:block;height:100%;background:var(--plate)}
+.mini{display:grid;gap:6px;font-size:14px;margin-bottom:12px}
+.mini div{display:grid;grid-template-columns:minmax(0,1fr) 56px 3em;gap:8px;align-items:center}
+.mini i{display:block;height:6px;background:var(--tint);border-radius:3px;overflow:hidden}
+.mini i span{display:block;height:100%;background:var(--summa)}
+:root[data-theme=dark] .mini i span{background:var(--blue)}
+.mini em{font-style:normal;text-align:right;color:var(--soft);font-variant-numeric:tabular-nums}
+.btn.wide{width:100%;margin-top:8px}
+.flag{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600;min-height:32px}
+.flag[aria-pressed=true]{background:var(--plate);border-color:var(--plateink);color:var(--plateink)}
+.cell.fl{box-shadow:0 0 0 3px var(--plate)}
+.tip{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding-top:10px;border-top:1px solid rgba(0,0,0,.08)}
+.tip b{white-space:nowrap}
+.rtag{display:inline-block;background:var(--plate);color:var(--plateink);font-weight:700;border-radius:6px;padding:1px 8px;font-size:13px;margin-left:6px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.topin{grid-template-columns:minmax(0,1fr)}.photo{order:-1;min-height:0;height:190px}.photo::before{background:linear-gradient(0deg,var(--summa) 0,rgba(0,7,143,0) 55%)}.photo figcaption{display:none}.toptext{padding-top:0;margin-top:-40px;position:relative;z-index:2}.brand{align-items:flex-end}}
+@media(max-width:600px){.mode{font-size:18px;padding:10px 13px}.mode small{display:none}.res{grid-template-columns:minmax(0,1fr);justify-items:start}.bar{grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;font-size:14px}.opt{font-size:16px;grid-template-columns:40px minmax(0,1fr)}.opt .mk{display:none}.keys{display:none}.brand img{width:64px;height:64px}h1{font-size:30px}.score{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.opt,.prog span{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="topin">
+    <div class="toptext">
+      <div>
+        <div class="brand">
+          <img src="img/logo.webp" alt="Logo Car Academy Summa Eindhoven" width="400" height="400">
+          <div>
+            <div class="plate" aria-hidden="true"><b>NL</b><span>K0737</span></div>
+            <h1>APK Pro</h1>
+            <div class="school">Car Academy · Summa Eindhoven</div>
+          </div>
+        </div>
+        <p class="lead">Oefen voor het kennisexamen Voorbereiding APK-keurmeester. Elke ronde: 20 willekeurige vragen uit een bank van 150, op basis van het RDW APK-handboek.</p>
+      </div>
+      <nav class="modes" aria-label="Modus">
+        <button class="mode" id="m-oefen" aria-pressed="true">Oefenronde<small>20 vragen</small></button>
+        <button class="mode" id="m-examen" aria-pressed="false">Proefexamen<small>36 vragen</small></button>
+      </nav>
+    </div>
+    <figure class="photo">
+      <img src="img/croy.jpg" alt="Het gebouw van Summa Car Academy aan de Croy in Eindhoven, in de zon" width="900" height="1200">
+      <figcaption>Croy 49, Eindhoven</figcaption>
+    </figure>
+  </div>
+</header>
+<main class="main">
+  <div class="wrap grid">
+    <section id="stage" aria-live="polite"></section>
+    <aside class="side">
+      <div class="box" id="newbox">
+        <h2>Nieuwe oefenronde</h2>
+        <p class="note">Kies een onderwerp. Je krijgt 20 willekeurige vragen met direct uitleg.</p>
+        <div class="chips" id="topics"></div>
+        <button class="btn pri" id="go">Start 20 nieuwe vragen</button>
+        <button class="btn wide" id="redo">Oefen je foute vragen</button>
+      </div>
+      <div class="box" id="examinfo" hidden>
+        <h2>Zo werkt het proefexamen</h2>
+        <p>36 vragen uit alle onderwerpen, 60 minuten. Je ziet pas aan het eind wat goed en fout is, net als op het echte examen.</p>
+        <p>Cesuur 70%: met 26 van de 36 goed haal je een 5,5.</p>
+        <button class="btn" id="toOefen">Terug naar oefenen</button>
+      </div>
+      <div class="box">
+        <h2>Jouw voortgang</h2>
+        <div class="mastery"><b id="mnum">0</b><span id="mtot">van de 150 vragen goed beantwoord</span></div>
+        <div class="mbar"><span id="mbar" style="width:0%"></span></div>
+        <div class="mini" id="mini"></div>
+        <p class="note">Een vraag telt als goed als je laatste antwoord erop goed was.</p>
+      </div>
+      <div class="box">
+        <h2>Jouw laatste resultaten</h2>
+        <ul class="hist" id="hist"></ul>
+        <p class="note">Alleen opgeslagen in deze browser.</p>
+      </div>
+      <p class="note">Oefenvragen, geen echte examenvragen. Controleer bij twijfel altijd het <a href="https://apk-handboek.rdw.nl/">APK-handboek van de RDW</a>.</p>
+    </aside>
+  </div>
+</main>
+<script>
+{
+const H='https://apk-handboek.rdw.nl/';
+const SRC={
+  steek:H+'overige-regelgeving/administratieve-procedures/steekproef',
+  reg:H+'overige-regelgeving/administratieve-procedures/raadplegen-kentekenregister',
+  ac:H+'overige-regelgeving/invulinstructie-apk-rapport/adviespunten',
+  ra:H+'overige-regelgeving/invulinstructie-apk-rapport/reparatieadviespunten',
+  tel:H+'overige-regelgeving/invulinstructie-apk-rapport/tellerstand',
+  mil:H+'personenautos/motor/geluid-en-milieu',
+  ms:H+'personenautos/motor/motorsteunen',
+  rem:H+'personenautos/reminrichting/remvertraging-bedrijfsrem',
+  prk:H+'personenautos/reminrichting/remvertraging-parkeerrem',
+  stuur:H+'personenautos/stuurinrichting/onderdelen-stuurinrichting',
+  wiel:H+'personenautos/assen/wielen-en-velgen',
+  dim:H+'personenautos/lichten-lichtsignalen-en-retroreflecterende-voorzieningen/afstelling-dimlicht',
+  licht:H+'personenautos/lichten-lichtsignalen-en-retroreflecterende-voorzieningen/verplichte-lichten-en-retroreflectoren',
+  roest:H+'rekenvoorbeelden-roestschade',
+  termijn:'https://www.rdw.nl/particulier/voertuigen/auto/apk/wanneer-en-hoe-vaak-apk-keuren',
+  beroep:H+'overige-regelgeving/administratieve-procedures/beroepsmogelijkheden',
+  afmeld:H+'overige-regelgeving/administratieve-procedures/afmelden-met-datacommunicatie-apparatuur',
+  id:H+'personenautos/algemeen/overeenstemmen-van-het-voertuig-met-de-voertuiggegevens-alsmede-eisen-mbt-identificatie',
+  lek:H+'personenautos/motor/vloeistof-lekkage',
+  gordel:H+'personenautos/carrosserie/bescherming-inzittenden',
+  claxon:H+'personenautos/diversen/geluidssignaalinrichtingen',
+  remond:H+'personenautos/reminrichting/onderdelen-en-werking-reminrichting',
+  lpg:H+'personenautos/motor/lpg-installatie',
+  brand:H+'personenautos/motor/brandstofsystemen',
+  accu:H+'personenautos/motor/accu-en-bedrading',
+  band:H+'personenautos/ophanging/banden',
+  veer:H+'personenautos/ophanging/veersysteem',
+  aandr:H+'personenautos/krachtoverbrenging/aandrijving-transmissie',
+  wl:H+'personenautos/assen/wiellagers',
+  fusee:H+'personenautos/assen/fuseepennenlageringenbussen-en-kogels',
+  koppel:H+'personenautos/verbinding-personenauto-en-aanhangwagen/koppelinrichting',
+  kleur:H+'personenautos/lichten-lichtsignalen-en-retroreflecterende-voorzieningen/kleurverplichtelichten',
+  werk:H+'personenautos/lichten-lichtsignalen-en-retroreflecterende-voorzieningen/werking-en-toestand-verplichte-lichten-en-retroreflectoren',
+  annex1:H+'annex-1',
+  ruit:H+'personenautos/carrosserie/ruiten',
+  spieg:H+'personenautos/carrosserie/spiegels',
+  wis:H+'personenautos/carrosserie/ruitenwisser--en-ruitensproeierinstallatie',
+  afm:H+'personenautos/afmetingen-en-massas/afmetingen'
+};
+const CATS=[
+  ['proc','Procedures, identificatie en termijnen'],
+  ['codes','Rapport en codes'],
+  ['milieu','Motor en milieu'],
+  ['rem','Remmen'],
+  ['stuur','Stuur, assen, wielen en banden'],
+  ['licht','Verlichting en signalen'],
+  ['roest','Carrosserie, ruiten en roest']
+];
+const Q=[
+// Procedures en steekproef
+{c:'proc',q:'Na het afmelden van een goedgekeurde personenauto krijgt u een steekproef toegewezen. Hoe lang moet het voertuig na het afmelden beschikbaar blijven?',o:['60 minuten.','90 minuten.','Tot het einde van de werkdag.'],a:1,u:'Bij een steekproef blijft het voertuig 90 minuten beschikbaar. In die tijd mogen er geen wijzigingen of metingen aan worden gedaan.',s:'steek'},
+{c:'proc',q:'De auto staat te wachten op een steekproef. De klant vraagt of u in de tussentijd alvast een nieuwe ruitenwisserarm kunt monteren. Wat antwoordt u?',o:['Dat mag, ruitenwissers horen niet bij de steekproef.','Dat mag, als u het daarna op het rapport vermeldt.','Dat mag niet. Tijdens de wachttijd mogen er geen wijzigingen of metingen aan het voertuig plaatsvinden.'],a:2,u:'Tijdens de beschikbaarheidsperiode van de steekproef mag er niets aan het voertuig veranderd of gemeten worden.',s:'steek'},
+{c:'proc',q:'De steekproefcontroleur komt binnen. De keurmeester die het rapport heeft ondertekend is net weggereden voor een proefrit met een andere klant. Wat is juist?',o:['De ondertekenende keurmeester moet zelf aanwezig zijn. De steekproef moet binnen 15 minuten na aankomst van de controleur kunnen beginnen.','Een andere keurmeester van het bedrijf mag de steekproef overnemen.','U heeft 60 minuten om de keurmeester terug te laten komen.'],a:0,u:'De keurmeester die het keuringsrapport heeft ondertekend moet bij de steekproef aanwezig zijn. De steekproef moet binnen 15 minuten na aankomst kunnen beginnen.',s:'steek'},
+{c:'proc',q:'Een medewerker van de RDW belt dat de steekproef op een zojuist afgemelde auto niet doorgaat. Wat legt u vast?',o:['Niets, de klant mag direct vertrekken.','In het vak "Bevindingen" dat de steekproef is afgezegd, met het tijdstip en de naam van de RDW-medewerker. U ondertekent dit.','U meldt de auto opnieuw af zonder steekproef.'],a:1,u:'Bij een telefonisch afgezegde steekproef noteert de keurmeester de afzegging, het tijdstip en de naam van de RDW-medewerker in het vak "Bevindingen" en ondertekent het rapport.',s:'steek'},
+{c:'proc',q:'Bij het raadplegen van het kentekenregister verschijnt: "Keuren niet toegestaan, keuring door RDW". Wat doet u?',o:['U keurt de auto toch; de melding is alleen ter informatie.','U keurt de auto en meldt hem later af als het systeem het toelaat.','U keurt de auto niet. De eigenaar maakt via de RDW een afspraak.'],a:2,u:'Bij deze melding mag u het voertuig niet keuren. De eigenaar moet zelf via de RDW een afspraak maken.',s:'reg'},
+{c:'proc',q:'Het ingeslagen identificatienummer (VIN) van een personenauto is door roest niet meer leesbaar. Hoe handelt u?',o:['U keurt de auto en noteert het als opmerking.','U mag de auto niet keuren en geeft geen APK-rapport af. De eigenaar neemt contact op met de RDW.','U keurt de auto af op het punt carrosserie.'],a:1,u:'Ontbreekt het ingeslagen VIN, is het onleesbaar of komt het niet overeen met het register, dan mag u niet keuren en geeft u geen APK-rapport af.',s:'reg'},
+{c:'proc',q:'Door een storing in het netwerk van uw bedrijf kunt u het kentekenregister niet raadplegen. De klant heeft haast. Wat doet u?',o:['U keurt niet zolang u de voertuiggegevens niet kunt raadplegen.','U keurt op basis van het kentekenbewijs en raadpleegt het register later.','U keurt de auto, maar meldt hem pas af als de storing voorbij is.'],a:0,u:'U mag een voertuig niet keuren als het niet mogelijk is de voertuiggegevens te raadplegen, ook niet bij een storing.',s:'reg'},
+{c:'proc',q:'In het raadpleegscherm ontbreekt een gegeven dat u nodig heeft voor de keuring. Wat doet u?',o:['U schat het gegeven zelf in en keurt verder.','U keurt de auto af.','U neemt contact op met het Technisch Kenniscentrum van de RDW. Geeft de medewerker toestemming, dan krijgt u de ontbrekende gegevens.'],a:2,u:'Bij lege of ontbrekende velden neemt u contact op met het Technisch Kenniscentrum van de RDW. Alleen met toestemming mag u keuren.',s:'reg'},
+// Rapport en codes
+{c:'codes',q:'Bij een personenauto meet u op de linker achterband 2,2 mm profiel. De overige banden zijn ruim voldoende. Hoe verwerkt u dit?',o:['Afkeur, minder dan 2,5 mm is niet toegestaan.','Goedkeur, met adviespunt AC1.','Goedkeur, met reparatieadvies RA4.'],a:1,u:'De minimale profieldiepte is 1,6 mm. Een band met 1,6 tot en met 2,5 mm krijgt adviespunt AC1 (banden).',s:'ac'},
+{c:'codes',q:'Een schokdemper is aan de buitenkant licht vochtig ("zweet"), maar er druppelt geen olie af. Wat noteert u?',o:['Adviespunt AC2.','Niets, zweten geldt niet als lekkage.','Afkeur, een schokdemper moet droog zijn.'],a:1,u:'AC2 is voor lekkende schokdempers. Zweten geldt uitdrukkelijk niet als lekkage.',s:'ac'},
+{c:'codes',q:'Een stuurkogel heeft 0,8 mm slijtagespeling. Wat is uw beslissing?',o:['Goedkeur, met adviespunt AC4.','Afkeur, een stuurkogel moet spelingsvrij zijn.','Goedkeur, met adviespunt AC2.'],a:0,u:'Maximaal 1,0 mm slijtagespeling is toegestaan. Is er wel slijtage maar 1,0 mm of minder, dan vermeldt u AC4 (stuur- en fuseekogels).',s:'ac'},
+{c:'codes',q:'De remschijven zijn nog niet afkeurwaardig, maar wel duidelijk binnenkort aan vervanging toe. Welke code gebruikt u?',o:['AC3.','RA7.','AC5.'],a:2,u:'AC5 (remsysteem) is voor remonderdelen met slijtage die binnenkort vervangen moeten worden, zolang de slijtage nog geen afkeur rechtvaardigt.',s:'ac'},
+{c:'codes',q:'Een onderdeel van een personenauto zonder volledig dragend chassis heeft een roestschade van 1,8E. Hoe handelt u?',o:['Afkeur.','Goedkeur, met adviespunt AC3.','Goedkeur, zonder vermelding.'],a:1,u:'Het maximum is 2E. Bij een E-waarde van 1,5 tot en met 2,0 vermeldt u adviespunt AC3 (roest).',s:'ac'},
+{c:'codes',q:'Bij een personenauto in gebruik genomen in 2014 blijft het ABS-waarschuwingslampje branden. Wat doet u?',o:['U keurt de auto hierop af.','U vermeldt reparatieadvies RA6.','Het ABS-lampje is geen onderdeel van de APK.'],a:1,u:'Voor voertuigen in gebruik genomen vóór 1 januari 2018 is een brandend ABS-lampje reparatieadvies RA6.',s:'ra'},
+{c:'codes',q:'Bij een auto uit 2016 brandt het waarschuwingslampje van het stabiliteitscontrolesysteem (ESC). Welke code hoort hierbij?',o:['RA3.','RA5.','AC5.'],a:0,u:'RA3 is de waarschuwingsinrichting van het stabiliteitscontrolesysteem. RA5 is de elektronische stuurbekrachtiging.',s:'ra'},
+{c:'codes',q:'Een personenauto uit 2010 lekt overmatig motorolie uit de carterpakking. Brandstof-, rem-, stuur- en veersysteem zijn droog. Hoe vermeldt u dit?',o:['Als afkeurpunt.','Als adviespunt AC2.','Als reparatieadvies RA2.'],a:2,u:'RA2 is overmatige vloeistoflekkage, behalve water. Lekkage van brandstof-, rem-, stuur- of veersysteem valt hier niet onder.',s:'ra'},
+{c:'codes',q:'Bij een personenauto met datum eerste toelating 3 maart 2020 blijft het airbaglampje branden. Kunt u RA1 gebruiken?',o:['Ja, RA1 geldt voor alle personenauto\'s.','Nee, de airbag is geen onderdeel van de APK.','Nee, de RA-codes gelden alleen voor voertuigen in gebruik genomen vóór 1 januari 2018. Bij deze auto keurt u af.'],a:2,u:'Reparatieadviezen RA1 tot en met RA7 gelden voor voertuigen in gebruik genomen vóór 2018. Bij nieuwere voertuigen is een brandend storingslampje van deze systemen een afkeurpunt.',s:'ra'},
+{c:'codes',q:'Het digitale display van de kilometerteller blijft door een defect zwart. Wat vult u in als tellerstand?',o:['GT.','De tellerstand van het vorige APK-rapport.','Een schatting op basis van de leeftijd van de auto.'],a:0,u:'Is er geen tellerstand af te lezen, dan vult u GT (Geen Teller) in.',s:'tel'},
+{c:'codes',q:'Na het afmelden merkt u dat u een verkeerde tellerstand heeft ingevoerd. Hoe corrigeert u dit?',o:['U streept de stand door op het rapport en schrijft de juiste erboven.','Een correctie kan alleen door het voertuig opnieuw af te melden, na contact met de RDW.','Een tellerstand kan na het afmelden niet meer worden gecorrigeerd.'],a:1,u:'Een correctie van de tellerstand op het APK-rapport kan alleen door opnieuw af te melden. U neemt daarvoor eerst contact op met de RDW.',s:'tel'},
+// Motor en milieu
+{c:'milieu',q:'Een benzineauto met katalysator en lambdasonde, in gebruik genomen in 2008, heeft bij stationair toerental 0,27 vol% CO. Wat is uw beslissing?',o:['Afkeur, het maximum is 0,2 vol%.','Goedkeur, het maximum stationair is 0,3 vol%.','Afkeur, het maximum is 0,1 vol%.'],a:1,u:'Voor voertuigen in gebruik genomen na 30 juni 2002 is het maximum bij stationair toerental 0,3 vol% CO. De 0,2 vol% geldt bij verhoogd toerental.',s:'mil'},
+{c:'milieu',q:'Bij verhoogd toerental meet u bij een benzineauto uit 2010: CO 0,15 vol% en lambda 1,035. Wat is uw beslissing?',data:'CO = 0,15 vol%\nLambda = 1,035',o:['Afkeur, de lambda ligt boven 1,03.','Goedkeur, het derde cijfer achter de komma van de lambda blijft buiten beschouwing.','Afkeur, de CO-waarde is te hoog.'],a:1,u:'De lambda moet tussen 0,97 en 1,03 liggen. Het derde cijfer achter de komma mag buiten beschouwing blijven, dus 1,035 telt als 1,03.',s:'mil'},
+{c:'milieu',q:'Tussen welke toerentallen voert u de meting bij verhoogd toerental uit?',o:['Tussen 1.500 en 2.000 omw/min.','Tussen 2.000 en 3.200 omw/min.','Tussen 3.500 en 4.000 omw/min.'],a:1,u:'De meting bij verhoogd toerental gebeurt tussen 2.000 en 3.200 omw/min, met alle elektrische verbruikers ingeschakeld.',s:'mil'},
+{c:'milieu',q:'U maakt geen proefrit voor de uitlaatgasmeting van een benzineauto. Wanneer is de motor op bedrijfstemperatuur?',o:['Als de koelvloeistof 70 °C is.','Na 3 minuten op ongeveer 3.000 omw/min en een motorolietemperatuur van minimaal 80 °C.','Na 10 minuten stationair draaien.'],a:1,u:'De motor moet drie minuten op ongeveer 3.000 omw/min draaien, plus een proefrit of een olietemperatuur van minimaal 80 °C.',s:'mil'},
+{c:'milieu',q:'Bij een turbodiesel, in gebruik genomen in 2012, meet u een k-waarde van 1,3 m⁻¹. Wat is uw beslissing?',o:['Goedkeur, het maximum is 1,5 m⁻¹.','Afkeur, het maximum is 0,7 m⁻¹.','Afkeur, het maximum is 1,0 m⁻¹.'],a:0,u:'Voor diesels in gebruik genomen na 30 juni 2008 en vóór 1 januari 2018 is de maximale k-waarde 1,5 m⁻¹.',s:'mil'},
+{c:'milieu',q:'Bij een diesel in gebruik genomen in 2019 meet u een k-waarde van 0,9 m⁻¹. Wat is uw beslissing?',o:['Goedkeur, het maximum is 1,5 m⁻¹.','Goedkeur, het maximum is 2,5 m⁻¹.','Afkeur, het maximum is 0,7 m⁻¹.'],a:2,u:'Voor diesels in gebruik genomen na 31 december 2017 is de maximale k-waarde 0,7 m⁻¹.',s:'mil'},
+{c:'milieu',q:'Een personenauto uit 2013 rijdt op LPG (aantekening in het kentekenregister). Mag u de EOBD-test gebruiken in plaats van de CO-meting?',o:['Ja, EOBD mag bij alle auto\'s na 2005.','Ja, als het MIL-lampje werkt.','Nee, bij een LPG- of CNG-installatie is EOBD voor de CO-meting niet toegestaan.'],a:2,u:'Bij voertuigen met een LPG- of CNG-installatie mag EOBD niet worden gebruikt voor de CO-meting.',s:'mil'},
+{c:'milieu',q:'Bij een EOBD-test zijn er geen foutcodes, maar de readiness-test is niet afgerond. Wat doet u?',o:['U keurt af op de uitlaatemissie.','U voert alsnog de gewone uitlaatgasmeting uit.','U keurt goed, want er zijn geen foutcodes.'],a:1,u:'Bij foutcodes of een niet afgeronde readiness-test volgt alsnog een normale meting (CO en lambda, of roet).',s:'mil'},
+{c:'milieu',q:'Bij een voorwielaangedreven auto zijn motor en versnellingsbak samengebouwd. Het rubber van de steun onder de versnellingsbak is volledig doorgescheurd. Wat is uw beslissing?',o:['Afkeur. Bij een samengebouwde motor en bak gelden de baksteunen ook als motorsteunen.','Goedkeur, een versnellingsbaksteun is geen motorsteun.','Goedkeur, zolang de motorsteunen zelf in orde zijn.'],a:0,u:'Als motor en versnellingsbak zijn samengebouwd, gelden de steunen van de versnellingsbak ook als motorsteunen. Doorgescheurde rubbers zijn niet toegestaan.',s:'ms'},
+{c:'milieu',q:'Bij een motorsteun is de vulkanisatie tussen rubber en metaal over de hele omtrek losgeraakt. Het rubber zelf is niet gescheurd. Wat is uw beslissing?',o:['Goedkeur, het rubber is niet gescheurd.','Afkeur, de vulkanisatie mag niet geheel losgeraakt zijn.','Goedkeur, met adviespunt AC3.'],a:1,u:'Motorsteunen mogen niet ernstig beschadigd zijn, het rubber mag niet doorgescheurd zijn en de vulkanisatie mag niet geheel losgeraakt zijn.',s:'ms'},
+// Remmen
+{c:'rem',q:'Welke remvertraging moet de bedrijfsrem van een personenauto met datum eerste toelating 2016 minimaal halen?',o:['5,2 m/s² bij een pedaalkracht van maximaal 500 N.','5,8 m/s² bij een pedaalkracht van maximaal 500 N.','5,8 m/s² bij een pedaalkracht van maximaal 700 N.'],a:1,u:'Personenauto\'s in gebruik genomen na 31 december 2011: minimaal 5,8 m/s² bij een pedaalkracht van niet meer dan 500 N.',s:'rem'},
+{c:'rem',q:'Welke remvertraging moet de bedrijfsrem van een personenauto uit 2009 minimaal halen?',o:['5,2 m/s² bij een pedaalkracht van maximaal 500 N.','5,8 m/s² bij een pedaalkracht van maximaal 500 N.','3,8 m/s².'],a:0,u:'Personenauto\'s in gebruik genomen na 30 juni 1967 en vóór 1 januari 2012: minimaal 5,2 m/s² bij maximaal 500 N.',s:'rem'},
+{c:'rem',q:'Welke vertraging moet de parkeerrem van een personenauto met datum eerste toelating mei 2019 minimaal halen?',o:['1,2 m/s².','1,6 m/s².','2,0 m/s².'],a:1,u:'Voor personenauto\'s in gebruik genomen na 31 december 2017 is de minimale vertraging van de parkeerrem 1,6 m/s².',s:'prk'},
+{c:'rem',q:'Welke vertraging moet de parkeerrem van een personenauto uit 2015 minimaal halen?',o:['1,0 m/s².','1,6 m/s².','1,2 m/s².'],a:2,u:'Voor personenauto\'s in gebruik genomen na 30 juni 1967 en vóór 1 januari 2018 is de minimale vertraging van de parkeerrem 1,2 m/s².',s:'prk'},
+{c:'rem',q:'Op de rollenremtestbank meet u op de vooras links 2.400 N en rechts 1.600 N. Wat is uw beslissing?',data:'Links: 2.400 N\nRechts: 1.600 N',o:['Goedkeur, het verschil is kleiner dan 1.000 N.','Afkeur, het verschil is 33% van de hoogste remkracht en dat is meer dan 30%.','Goedkeur, het verschil is minder dan 35%.'],a:1,u:'Het verschil tussen de wielen op één as mag niet meer zijn dan 30% van de hoogst gemeten remkracht. 800 N van 2.400 N is 33%.',s:'rem'},
+{c:'rem',q:'Een personenauto uit 2014 haalt op de rollenbank een relatieve beremming van 61% bij een pedaalkracht van 420 N. Wat is uw beslissing?',o:['Goedkeur.','Afkeur, er is minimaal 65% nodig.','U maakt eerst een remproef op de weg.'],a:0,u:'De relatieve beremming is de remvertraging maal 10, gelezen als procent. Voor deze auto is 5,8 m/s² nodig, dus 58% bij maximaal 500 N. 61% bij 420 N voldoet.',s:'rem'},
+{c:'rem',q:'In welk geval mag u de bedrijfsrem met een remvertragingsmeter op de weg beoordelen in plaats van op de remmentestbank?',o:['Als de klant daar om vraagt.','Bij elke auto met ABS.','Bij een auto met permanente, niet uitschakelbare vierwielaandrijving.'],a:2,u:'Een remproef op de weg mag onder meer bij permanente, niet uitschakelbare vierwielaandrijving, een voertuig dat te laag is of breder dan 2,60 m, of te kleine wielen voor de rollenbank.',s:'rem'},
+{c:'rem',q:'In het kentekenregister ontbreekt de massa rijklaar. Welke massa gebruikt u voor de remberekening?',o:['De ledige massa plus 100 kg.','De maximaal toegestane massa.','De ledige massa plus 75 kg.'],a:0,u:'Als de rijklare massa in het kentekenregister ontbreekt, wordt de ledige massa plus 100 kg gebruikt.',s:'prk'},
+{c:'rem',q:'Tot welke ledige massa mag u een platenremtestbank gebruiken?',o:['2.500 kg.','3.500 kg.','Er is geen grens.'],a:1,u:'Een platenremtestbank is alleen toegestaan voor voertuigen met een ledige massa van 3.500 kg of minder.',s:'prk'},
+// Stuur, wielen en banden
+{c:'stuur',q:'Een slang van de stuurbekrachtiging schuurt tegen de draaiende multiriem. De slang lekt (nog) niet. Wat is uw beslissing?',o:['Goedkeur, er is geen lekkage.','Afkeur, slangen van de stuurbekrachtiging mogen geen bewegende delen raken.','Goedkeur, met adviespunt AC4.'],a:1,u:'Slangen van de stuurbekrachtiging mogen geen bewegende delen raken en geen beschadigingen hebben waarbij het wapeningsmateriaal zichtbaar is.',s:'stuur'},
+{c:'stuur',q:'De stofhoes van een stuurkogel ontbreekt. Het zichtbare binnenste deel van het kogelhuis en de kogel zijn gecorrodeerd. Wat is uw beslissing?',o:['Afkeur.','Goedkeur, een stofhoes is niet verplicht.','Goedkeur, met adviespunt AC3.'],a:0,u:'Is de hoes beschadigd of ontbreekt hij, dan mag het zichtbare binnenste van het kogelhuis en de kogel geen corrosie vertonen.',s:'stuur'},
+{c:'stuur',q:'Het flexibele materiaal van een stuurkoppeling (hardyschijf) is over een volledige doorsnede voor 40% beschadigd. Er is geen speling. Wat is uw beslissing?',o:['Afkeur, er mag geen enkele beschadiging zijn.','Goedkeur, de grens ligt bij 50% of meer over een volledige doorsnede.','Afkeur, de grens ligt bij 25%.'],a:1,u:'Het flexibele materiaal van een koppeling mag over een volledige doorsnede niet voor 50% of meer beschadigd zijn.',s:'stuur'},
+{c:'stuur',q:'U meet aan een spoorstangkogel 1,2 mm slijtagespeling bovenop de fabriekswaarde. Wat is uw beslissing?',o:['Goedkeur, met adviespunt AC4.','Goedkeur, tot 1,5 mm is toegestaan.','Afkeur, het maximum is 1,0 mm.'],a:2,u:'Voor stangenstelsel en stuurkogels geldt een maximale slijtagespeling van 1,0 mm, radiaal en axiaal.',s:'stuur'},
+{c:'stuur',q:'De koppelingen in de stuurkolom moeten een zichtbaar ... overbrenging kunnen bewerkstelligen. Wat hoort op de puntjes?',o:['soepele','spelingsvrije','geluidloze'],a:1,u:'Koppelingen in de stuurinrichting moeten een zichtbaar spelingsvrije overbrenging kunnen bewerkstelligen. U controleert dit door het stuurwiel links en rechts te draaien en axiaal te bewegen.',s:'stuur'},
+{c:'stuur',q:'Bij een velg met conische wielmoeren zijn de moeren met de vlakke kant tegen de velg gemonteerd. Ze zitten wel vast. Wat is uw beslissing?',o:['Goedkeur, de moeren zitten vast.','Goedkeur, met een opmerking op het rapport.','Afkeur, de conische kant moet tegen de velg zitten.'],a:2,u:'Bij conische of bolvormige wielmoeren moet die kant tegen de velg zitten. Een verkeerde montage is een afkeurpunt.',s:'wiel'},
+{c:'stuur',q:'Bij een wiel met vijf wielbouten ontbreekt één bout. De overige vier zitten goed vast. Wat is uw beslissing?',o:['Afkeur, het wiel moet met alle daarvoor bestemde bevestigingsmiddelen vastzitten.','Goedkeur, vier bouten zijn voldoende.','Goedkeur, met adviespunt AC1.'],a:0,u:'Wielen moeten met alle daarvoor bestemde bevestigingsmiddelen deugdelijk vastzitten.',s:'wiel'},
+{c:'stuur',q:'Hoeveel profiel moet een band van een personenauto minimaal hebben?',o:['1,0 mm.','1,6 mm.','2,5 mm.'],a:1,u:'De minimale profieldiepte is 1,6 mm. Tussen 1,6 en 2,5 mm keurt u goed met adviespunt AC1.',s:'ac'},
+// Verlichting
+{c:'licht',q:'Bij een personenauto zit de onderrand van het koplampglas op 65 cm hoogte. U meet een daling van het dimlicht van 3,0 cm per meter. Wat is uw beslissing?',o:['Goedkeur.','Afkeur, de daling moet tussen 0,5 en 2,5 cm per meter liggen.','Afkeur, de daling moet tussen 1 en 3,5 cm per meter liggen.'],a:1,u:'Bij een onderrand van het glas tot en met 80 cm moet de daling tussen 0,5 en 2,5 cm per meter liggen. 3,0 cm/m staat dus te laag.',s:'dim'},
+{c:'licht',q:'Bij een terreinwagen zit de onderrand van het koplampglas op 90 cm. Het dimlicht daalt 0,8 cm per meter. Wat is uw beslissing?',o:['Goedkeur, het minimum is 0,5 cm per meter.','Afkeur, boven 80 cm moet de daling tussen 1 en 3,5 cm per meter liggen.','Goedkeur, boven 80 cm geldt geen eis.'],a:1,u:'Ligt de onderrand van het glas hoger dan 80 cm, dan moet de daling tussen 1 en 3,5 cm per meter liggen. 0,8 cm/m staat te hoog.',s:'dim'},
+{c:'licht',q:'Een daling van 1,5 cm per meter is gelijk aan ...',o:['0,15% daling.','15% daling.','1,5% daling.'],a:2,u:'1,5 cm op 100 cm is 1,5%. Het handboek noemt dit ook wel 1,5% op 10 m.',s:'dim'},
+{c:'licht',q:'Een personenauto in gebruik genomen in 1999 heeft geen derde remlicht. Wat is uw beslissing?',o:['Goedkeur, het derde remlicht is pas verplicht bij ingebruikname na 30 september 2001.','Afkeur, een derde remlicht is altijd verplicht.','Goedkeur, met een opmerking op het rapport.'],a:0,u:'Het derde remlicht is verplicht voor personenauto\'s in gebruik genomen na 30 september 2001.',s:'licht'},
+{c:'licht',q:'Een personenauto uit 2005 heeft één mistachterlicht, rechts achter gemonteerd. Wat is uw beslissing?',o:['Goedkeur, één mistachterlicht is voldoende.','Afkeur, het mistachterlicht moet in of links van het midden zitten.','Het mistachterlicht is geen APK-punt.'],a:1,u:'Bij ingebruikname na 31 december 1997 is één mistachterlicht verplicht, in of links van het middenlangsvlak.',s:'licht'},
+{c:'licht',q:'Een kampeerwagen met personenautokenteken (2010) is 6,8 m lang en heeft geen zijmarkeringslichten. Wat is uw beslissing?',o:['Goedkeur, zijmarkeringslichten zijn niet verplicht op een personenauto.','Goedkeur, alleen retroreflectoren zijn verplicht.','Afkeur, bij ingebruikname na 1997 en een lengte boven 6,00 m zijn zijmarkeringslichten verplicht.'],a:2,u:'Zijmarkeringslichten zijn verplicht bij ingebruikname na 31 december 1997 en een lengte van meer dan 6,00 m.',s:'licht'},
+{c:'licht',q:'Welke kleur mag de achterste zijretroreflector van een lange kampeerwagen hebben?',o:['Alleen ambergeel.','Ambergeel of rood.','Alleen wit.'],a:1,u:'Zijretroreflectoren zijn ambergeel. De achterste zijretroreflector mag rood zijn.',s:'licht'},
+{c:'licht',q:'Bij een personenauto uit 2003 met één achteruitrijlicht werkt dat licht niet. Wat is uw beslissing?',o:['Goedkeur, het achteruitrijlicht is geen APK-punt.','Goedkeur, met reparatieadvies.','Afkeur, één achteruitrijlicht is verplicht bij ingebruikname na 31 december 1997.'],a:2,u:'Voor personenauto\'s in gebruik genomen na 31 december 1997 is één achteruitrijlicht verplicht.',s:'licht'},
+// Carrosserie en roest
+{c:'roest',q:'Een onderdeel met roestschadegradatie 8E is voor 30% aangetast. Wat is de roestschade en uw beslissing?',o:['2,4E, afkeur.','1,6E, goedkeur.','3,0E, afkeur.'],a:0,u:'30% van 8E is 2,4E. Het maximum is 2E, dus afkeur.',s:'roest'},
+{c:'roest',q:'Een onderdeel met roestschadegradatie 6E is voor 25% aangetast. Wat is uw beslissing?',o:['Afkeur, 1,5E.','Goedkeur, 1,5E, met adviespunt AC3.','Goedkeur, 1,5E, zonder vermelding.'],a:1,u:'25% van 6E is 1,5E. Dat is goedkeur, maar 1,5E tot en met 2,0E krijgt adviespunt AC3.',s:'roest'},
+{c:'roest',q:'Een deurstijl (6E) is in de lengterichting voor 30% en in de dwarsrichting voor 15% doorgeroest. Wat is de roestschade?',o:['0,9E.','2,7E.','1,8E.'],a:2,u:'Het hoogste percentage is maatgevend: 30% van 6E is 1,8E.',s:'roest'},
+{c:'roest',q:'Een balk (8E) heeft een doorsnedelengte van 50 cm. Over 10 cm daarvan is hij doorgeroest. Wat is de roestschade?',o:['1,6E.','0,8E.','4,0E.'],a:0,u:'10 van 50 cm is 20%. 20% van 8E is 1,6E. Dat is goedkeur, met adviespunt AC3.',s:'roest'},
+{c:'roest',q:'Wat is de maximaal toegestane roestschade aan een onderdeel uit de roestnorm (annex 1 of 3)?',o:['1,5E.','2E.','3E.'],a:1,u:'Onderdelen en hun bevestigingen mogen niet meer dan 2E roestschade hebben.',s:'roest'},
+{c:'roest',q:'Binnen welke zone rond een bevestigingspunt beoordeelt u roestschade aan die bevestiging?',o:['50 mm.','150 mm.','100 mm.'],a:2,u:'Roestschade aan een bevestiging wordt beoordeeld binnen een zone van 100 mm rond de bevestiging.',s:'stuur'},
+{c:'roest',q:'Een bodemplaatdeel (8E) is over 15% van het oppervlak aangetast. Wat is uw beslissing?',o:['Afkeur, 2,4E.','Goedkeur, 1,2E.','Goedkeur, 0,8E.'],a:1,u:'15% van 8E is 1,2E. Dat is onder de 1,5E, dus goedkeur zonder adviespunt.',s:'roest'},
+// ---- Uitbreiding: procedures, identificatie en termijnen
+{c:'proc',q:'Een taxi (personenauto) wordt nieuw ingeschreven. Wanneer moet hij voor het eerst APK?',o:['Na 1 jaar.','Na 3 jaar.','Na 4 jaar.'],a:0,u:'Een taxi moet 1 jaar na de datum eerste toelating voor het eerst APK, en daarna elk jaar.',s:'termijn'},
+{c:'proc',q:'Een benzinepersonenauto heeft als datum eerste toelating 10 mei 2022. Wanneer moet hij voor het eerst APK?',o:['10 mei 2025.','10 mei 2026.','10 mei 2027.'],a:1,u:'Benzine-, alcohol- en elektrische personenauto\'s moeten voor het eerst na 4 jaar APK. Daarna twee keer om de 2 jaar, en vanaf 8 jaar elk jaar.',s:'termijn'},
+{c:'proc',q:'Hoe vaak moet een dieselpersonenauto van 6 jaar oud APK?',o:['Elk jaar.','Om de 2 jaar.','Om de 3 jaar.'],a:0,u:'Diesel-, gas- en andere personenauto\'s moeten na 3 jaar voor het eerst APK en daarna elk jaar.',s:'termijn'},
+{c:'proc',q:'Een personenauto is 35 jaar oud. Hoe vaak moet hij APK?',o:['Elk jaar.','Eens per 2 jaar.','Niet meer.'],a:1,u:'Voertuigen van 30 jaar of ouder moeten, ongeacht de brandstof, eens per 2 jaar APK.',s:'termijn'},
+{c:'proc',q:'Een klassieke personenauto is 52 jaar oud (gerekend vanaf de datum eerste toelating). Wat geldt voor de APK?',o:['Eens per 2 jaar.','Eens per 3 jaar.','Er is geen APK-plicht meer.'],a:2,u:'Vanaf 50 jaar na de datum eerste toelating geldt geen APK-plicht meer.',s:'termijn'},
+{c:'proc',q:'Hoe lang voor de vervaldatum kan een klant de auto laten keuren zonder dat de vervaldatum verschuift?',o:['1 maand.','2 maanden.','3 maanden.'],a:1,u:'Wie tot 2 maanden voor de vervaldatum laat keuren, houdt de oude vervaldatum als basis voor de nieuwe.',s:'termijn'},
+{c:'proc',q:'De aanvrager is het direct na de keuring niet eens met uw afkeuring. Wat is de juiste gang van zaken?',o:['De aanvrager vermeldt het verzoek om herkeuring op het APK-rapport met datum, tijd, naam en handtekening. Daarna neemt u contact op met de RDW.','De aanvrager stuurt binnen 6 weken een brief naar de RDW.','Tegen een afkeuring door het garagebedrijf is geen bezwaar mogelijk.'],a:0,u:'Het verzoek om herkeuring gebeurt direct na de keuring, op het APK-rapport. De erkenninghouder of keurmeester neemt daarna contact op met de RDW.',s:'beroep'},
+{c:'proc',q:'Bij een herkeuring na bezwaar blijkt het bezwaar van de aanvrager terecht. Wie betaalt de kosten?',o:['De aanvrager.','De RDW.','De erkenninghouder.'],a:2,u:'Is het bezwaar terecht, dan zijn de kosten voor de erkenninghouder. Is het onterecht, dan mag de erkenninghouder ze doorbelasten aan de aanvrager.',s:'beroep'},
+{c:'proc',q:'De steekproefcontroleur keurt een voertuig af. U bent het daar niet mee eens. Wanneer maakt u bezwaar?',o:['Direct na de steekproef, in aanwezigheid van de steekproefcontroleur.','Binnen 14 dagen schriftelijk bij de RDW.','Een uitslag van de steekproef is definitief.'],a:0,u:'Bezwaar tegen een afkeuring in de steekproef moet direct na de steekproef, in aanwezigheid van de controleur, met naam en handtekening. Daarna volgt een herkeuring.',s:'beroep'},
+{c:'proc',q:'Wanneer meldt u een gekeurd voertuig af bij de RDW?',o:['Alleen als het is goedgekeurd.','Na de keuring en vóór de afgifte van het APK-rapport, ook als het is afgekeurd.','Binnen 24 uur na de keuring.'],a:1,u:'Afmelden gebeurt na de keuring en vóór afgifte van het rapport. Dat geldt voor goedgekeurde én afgekeurde voertuigen.',s:'afmeld'},
+{c:'proc',q:'Een auto met een CD-kenteken (diplomatiek) heeft geen ingeslagen identificatienummer. Hoe handelt u?',o:['U mag niet keuren.','U keurt af op identificatie.','U identificeert het voertuig via de typeplaat of het nummer achter de voorruit.'],a:2,u:'Bij CD-, CDJ-, BN- en GN-kentekens mag het ingeslagen VIN ontbreken. U identificeert ze dan via de typeplaat of het nummer achter de voorruit.',s:'id'},
+{c:'proc',q:'In het ingeslagen identificatienummer staat één teken ondersteboven. Wat betekent dit voor de keuring?',o:['Het nummer geldt als onleesbaar. U mag niet keuren.','Geen probleem, als de rest klopt.','U noteert het als opmerking op het rapport.'],a:0,u:'Een teken dat ondersteboven of gespiegeld is ingeslagen maakt het VIN onleesbaar. U mag dan niet keuren.',s:'id'},
+{c:'proc',q:'De achterkentekenplaat is van kunststof, geel retroreflecterend met eurosymbool en goed leesbaar. Wat is uw beslissing?',o:['Afkeur, kentekenplaten moeten van metaal zijn.','Goedkeur.','U mag niet keuren zonder RDW-beschikking.'],a:1,u:'Kunststof kentekenplaten zijn toegestaan. Stickers zijn dat niet.',s:'id'},
+{c:'proc',q:'De voorste kentekenplaat is ingekort zodat hij in de bumper past. Alle tekens zijn nog leesbaar. Wat is uw beslissing?',o:['Goedkeur, de tekens zijn leesbaar.','Goedkeur, met een opmerking.','Afkeur, afgeknipte kentekenplaten zijn niet toegestaan.'],a:2,u:'Een afgeknipte of ingekorte kentekenplaat is een afkeurpunt, ook als de tekens leesbaar zijn.',s:'id'},
+{c:'proc',q:'Over het eurosymbool op de kentekenplaat is een sticker met een landcode geplakt. Wat is uw beslissing?',o:['Afkeur.','Goedkeur, het kenteken zelf is leesbaar.','Het eurosymbool is geen APK-punt.'],a:0,u:'Een eurosymbool dat met een sticker is afgedekt is een afkeurpunt.',s:'id'},
+{c:'proc',q:'Welke kleur kentekenplaat heeft een taxi?',o:['Geel.','Lichtblauw.','Donkerblauw.'],a:1,u:'Taxi\'s hebben lichtblauwe kentekenplaten. Donkerblauw is voor voertuigen in gebruik genomen vóór 1 januari 1978.',s:'id'},
+{c:'proc',q:'In het kentekenregister staat alleen brandstof B (benzine), maar in de kofferbak zit een LPG-tank met leidingen. Wat is uw beslissing?',o:['Goedkeur, de LPG-installatie wordt niet gebruikt.','Afkeur. Als G niet is geregistreerd, mogen er geen LPG-onderdelen aanwezig zijn.','U keurt de LPG-installatie mee en meldt het later aan de RDW.'],a:1,u:'Is LPG (G) niet geregistreerd, dan mogen er geen LPG-onderdelen zoals tank, verdamper of vulaansluiting aanwezig zijn.',s:'id'},
+// ---- Rapport en codes
+{c:'codes',q:'Een personenauto in gebruik genomen in 2019 lekt overmatig motorolie. Rem-, brandstof-, stuur- en veersysteem zijn droog. Wat is uw beslissing?',o:['Reparatieadvies RA2.','Afkeur.','Geen APK-punt.'],a:1,u:'Voor personenauto\'s in gebruik genomen na 31 december 2017 is overmatige vloeistoflekkage (behalve water) een afkeurpunt. RA2 geldt alleen voor oudere voertuigen.',s:'lek'},
+{c:'codes',q:'Bij een auto uit 2020 lekt de ruitensproeiervloeistof uit de tank. Wat is uw beslissing?',o:['Afkeur, overmatige vloeistoflekkage.','Reparatieadvies RA2.','Geen afkeur. Ruitensproeiervloeistof valt niet onder de lekkage-eis.'],a:2,u:'De lekkage-eis gaat over vloeistoffen uit gesloten systemen die niet in het milieu mogen komen. Ruitensproeiervloeistof en condenswater van de airco vallen er niet onder.',s:'lek'},
+{c:'codes',q:'Bij een auto uit 2015 brandt het waarschuwingslampje van de elektronische stuurbekrachtiging. Welke code gebruikt u?',o:['RA5.','RA3.','AC4.'],a:0,u:'RA5 is de waarschuwingsinrichting van de elektronische stuurbekrachtiging, voor voertuigen in gebruik genomen vóór 2018.',s:'ra'},
+{c:'codes',q:'Bij een auto uit 2021 meldt het systeem na het starten een storing in de gordelspanners. Wat is uw beslissing?',o:['Reparatieadvies RA1.','Afkeur.','Geen APK-punt.'],a:1,u:'Voor auto\'s in gebruik genomen na 31 december 2017 mag het waarschuwingslampje van gordelspanner of krachtbegrenzer geen defect aangeven.',s:'gordel'},
+{c:'codes',q:'Op een remschijf ziet u fijne haarscheurtjes door warmte. De schijf is verder in orde. Wat doet u?',o:['Afkeur.','Adviespunt AC5.','Haarscheuren door warmte zijn geen afkeurpunt.'],a:2,u:'Haarscheuren door warmte in een remschijf zijn geen afkeurpunt.',s:'remond'},
+{c:'codes',q:'Een remslang vertoont droogtescheurtjes in de buitenlaag. Het canvas is niet zichtbaar. Wat doet u?',o:['Afkeur.','Adviespunt AC5.','Goedkeur, dit is ook geen adviespunt.'],a:2,u:'Droogtescheuren zonder zichtbaar canvas zijn geen afkeurpunt en ook geen adviespunt.',s:'remond'},
+{c:'codes',q:'Een onderdeel zonder E-gradatie heeft 20% roestschade, maar voldoet nog. Welk adviespunt hoort hierbij?',o:['AC3.','AC2.','Geen.'],a:0,u:'AC3 geldt bij een E-waarde van 1,5 tot en met 2,0, of bij meer dan 15% roestschade aan onderdelen zonder E-gradatie.',s:'ac'},
+{c:'codes',q:'Wat betekent een adviespunt (AC) op het APK-rapport?',o:['Het onderdeel is afgekeurd, maar de auto mag nog rijden.','Het onderdeel voldoet nu, maar zal binnen ongeveer een jaar waarschijnlijk niet meer aan de eisen voldoen.','De keurmeester kon het onderdeel niet beoordelen.'],a:1,u:'Adviespunten zijn geen afkeurpunten. Ze geven aan dat het onderdeel binnen ongeveer een jaar waarschijnlijk niet meer voldoet.',s:'ac'},
+// ---- Motor en milieu
+{c:'milieu',q:'Een LPG-auto (G in het register), in gebruik genomen in 2008, heeft stationair 0,42 vol% CO. Wat is uw beslissing?',o:['Afkeur, het maximum is 0,3 vol%.','Goedkeur, voor LPG na 30 juni 2002 is het maximum 0,5 vol%.','Afkeur, het maximum is 0,2 vol%.'],a:1,u:'Voor LPG-voertuigen in gebruik genomen na 30 juni 2002 is het maximum stationair 0,5 vol% CO.',s:'mil'},
+{c:'milieu',q:'Een benzineauto uit 1990 zonder katalysator heeft stationair 3,2 vol% CO. Wat is uw beslissing?',o:['Goedkeur, het maximum is 3,5 vol%.','Afkeur, het maximum is 0,5 vol%.','Afkeur, het maximum is 1,5 vol%.'],a:0,u:'Voor voertuigen in gebruik genomen na 30 september 1986 en vóór 1 juli 2002 (zonder geregelde katalysator) is het maximum 3,5 vol%.',s:'mil'},
+{c:'milieu',q:'Een benzineauto uit 1998 met katalysator en lambdasonde heeft stationair 0,62 vol% CO. Wat is uw beslissing?',o:['Goedkeur, het maximum is 3,5 vol%.','Goedkeur, het tweede cijfer achter de komma telt niet mee.','Afkeur. Ook zonder het tweede cijfer (0,6) ligt de waarde boven het maximum van 0,5 vol%.'],a:2,u:'Met katalysator en lambdasonde (1986 tot juli 2002) is het maximum 0,5 vol%. Het tweede cijfer achter de komma mag buiten beschouwing blijven, maar 0,6 is nog steeds te hoog.',s:'mil'},
+{c:'milieu',q:'Een diesel met natuurlijke aanzuiging, in gebruik genomen in 2005, heeft een k-waarde van 2,3 m⁻¹. Wat is uw beslissing?',o:['Goedkeur, het maximum is 2,5 m⁻¹.','Afkeur, het maximum is 1,5 m⁻¹.','Afkeur, het maximum is 2,0 m⁻¹.'],a:0,u:'Voor diesels met natuurlijke aanzuiging, in gebruik genomen na 1979 en vóór 1 juli 2008, is het maximum 2,5 m⁻¹ (turbo: 3,0 m⁻¹).',s:'mil'},
+{c:'milieu',q:'Bij een Euro 6-diesel uit 2016 blijkt het roetfilter te zijn verwijderd. Het register vermeldt het roetfilter niet apart. Wat is uw beslissing?',o:['Goedkeur, het roetfilter staat niet in het register.','Afkeur, bij Euro 6 of hoger moet het roetfilter aanwezig zijn.','U verwijst de eigenaar naar de RDW.'],a:1,u:'Het roetfilter moet aanwezig en niet duidelijk defect zijn bij Euro 6/VI of hoger, bij een deeltjesmassa van maximaal 5 mg/km, of als het in het register staat.',s:'mil'},
+{c:'milieu',q:'Wat is het maximale aantal deeltjes bij de deeltjestelling van een dieselauto met roetfilter (stationair)?',o:['250.000 per cm³.','1.000.000 per cm³.','5.000.000 per cm³.'],a:1,u:'Bij de deeltjestelling is het maximum 1.000.000 deeltjes per cm³ bij stationair toerental.',s:'mil'},
+{c:'milieu',q:'De vulaansluiting van een LPG-installatie heeft geen stofkap en is ook niet op een andere manier beschermd tegen vuil en water. Wat is uw beslissing?',o:['Goedkeur, de stofkap is een accessoire.','Afkeur.','Adviespunt AC5.'],a:1,u:'De vulaansluiting moet een stofkap hebben, tenzij die op een andere manier beschermd is tegen vuil en water.',s:'lpg'},
+{c:'milieu',q:'Op de LPG-tank ziet u roest met pitten en kleine kraters. Wat is uw beslissing?',o:['Goedkeur, zolang de tank niet lekt.','Afkeur. Alleen oppervlakteroest is toegestaan.','Goedkeur, met adviespunt AC3.'],a:1,u:'Aan een LPG-tank is alleen oppervlakteroest toegestaan. Pitten en kraters zijn een afkeurpunt.',s:'lpg'},
+{c:'milieu',q:'Een dieselleiding is bij een koppeling licht vochtig en vormt af en toe een druppel. Wat is uw beslissing?',o:['Goedkeur, een lichte lekkage is toegestaan.','Reparatieadvies RA2.','Afkeur, brandstofsystemen mogen geen lekkage vertonen.'],a:2,u:'Brandstofsystemen mogen geen lekkage vertonen. Brandstoflekkage valt ook niet onder RA2.',s:'brand'},
+{c:'milieu',q:'De tankdop ontbreekt. In de vulpijp zit een noodafsluiter waarvan u niet kunt beoordelen of de tank goed afgesloten is. Wat doet u?',o:['U keurt goed, er zit een afsluiter.','U mag het voertuig op dit punt niet goedkeuren.','U geeft een adviespunt.'],a:1,u:'De vulopening moet met een passende tankdop zijn afgesloten. Kunt u niet beoordelen of de tank goed is afgesloten, dan keurt u niet goed.',s:'brand'},
+{c:'milieu',q:'De accu ligt los in de kofferbak, zonder klem of beugel. Wat is uw beslissing?',o:['Goedkeur, de accu werkt.','Afkeur, de accu moet deugdelijk zijn bevestigd.','Geen APK-punt.'],a:1,u:'De accu moet deugdelijk zijn bevestigd. Zo nodig verwijdert u een deksel of achterbank om dit te controleren.',s:'accu'},
+// ---- Remmen
+{c:'rem',q:'Het glimmende, effectieve deel van een remschijf is aan één kant smaller dan 50% van de breedte van het remblok. Wat is uw beslissing?',o:['Goedkeur, met adviespunt AC5.','Afkeur.','Goedkeur, als de remwaarde voldoet.'],a:1,u:'Het effectieve deel van de remschijf mag per kant over de hele omtrek niet minder zijn dan 50% van de breedte van het remblok.',s:'remond'},
+{c:'rem',q:'Hoe controleert u het hydraulische remsysteem op inwendige lekkage?',o:['Pedaal langzaam intrappen tot ongeveer 700 N en 10 seconden vasthouden. Het pedaal mag niet op de aanslag komen.','Pedaal 5 keer snel intrappen.','Het vloeistofpeil na 1 minuut controleren.'],a:0,u:'Bij de drukproef trapt u het pedaal langzaam in tot ongeveer 700 N en houdt u het ongeveer 10 seconden vast. Het pedaal mag niet op de aanslag komen.',s:'remond'},
+{c:'rem',q:'U maakt een remleiding schoon en ziet daarna putcorrosie. Wat is uw beslissing?',o:['Goedkeur, als de leiding niet lekt.','Adviespunt AC3.','Afkeur.'],a:2,u:'Na verwijdering van de corrosie mag er geen putcorrosie meer zichtbaar zijn aan de remleidingen.',s:'remond'},
+{c:'rem',q:'Een remslang schuurt bij volle stuuruitslag langs de veerpoot. Er is nog geen beschadiging. Wat is uw beslissing?',o:['Goedkeur, er is nog geen schade.','Afkeur, remslangen mogen niet langs andere voertuigdelen schuren.','Adviespunt AC5.'],a:1,u:'Remslangen mogen niet langs andere voertuigdelen schuren.',s:'remond'},
+{c:'rem',q:'Hoe controleert u de werking van de rembekrachtiger?',o:['Motor uit, pedaal een paar keer intrappen, dan met ingetrapt pedaal de motor starten. Het pedaal moet verder wegzakken.','Met draaiende motor het pedaal 10 keer snel intrappen.','Alleen met een rijproef.'],a:0,u:'U pompt de vacuümvoorraad leeg en start daarna de motor met ingetrapt pedaal. Werkt de bekrachtiger, dan zakt het pedaal verder weg.',s:'remond'},
+{c:'rem',q:'Bij het ronddraaien van een onberemd wiel hoort u de schijfremblokken licht slepen. Wat is uw beslissing?',o:['Afkeur, remmen mogen niet slepen.','Goedkeur, een schijfremvoering mag enigszins slepen.','Adviespunt AC5.'],a:1,u:'Schijfremvoeringen mogen enigszins slepen. Een trommelremvoering mag in onberemde toestand niet aanlopen, en metaal-op-metaal geluid is niet toegestaan.',s:'remond'},
+{c:'rem',q:'De stofhoes van een wielremcilinder ontbreekt. Wat is uw beslissing?',o:['Goedkeur, de cilinder lekt niet.','Adviespunt AC5.','Afkeur, remcilinders moeten stofhoezen hebben die niet ernstig beschadigd zijn.'],a:2,u:'Remcilinders moeten voorzien zijn van stofhoezen die niet ernstig beschadigd zijn.',s:'remond'},
+{c:'rem',q:'Een voertuig is 2,65 m breed en past niet op uw remmentestbank. Hoe beoordeelt u de remmen?',o:['Met een remproef op de weg met een goedgekeurde remvertragingsmeter.','U mag het voertuig niet keuren.','U keurt de remmen alleen visueel.'],a:0,u:'Bij een voertuig breder dan 2,60 m mag de remproef met een goedgekeurde remvertragingsmeter op de weg worden uitgevoerd.',s:'rem'},
+{c:'rem',q:'Welke remvertraging moet de bedrijfsrem van een personenauto in gebruik genomen in 1966 minimaal halen?',o:['3,8 m/s².','5,2 m/s².','4,5 m/s².'],a:0,u:'Personenauto\'s in gebruik genomen vóór 1 juli 1967 moeten minimaal 3,8 m/s² halen.',s:'rem'},
+{c:'rem',q:'Op hoeveel wielen moet de parkeerrem van een personenauto minimaal werken?',o:['Op 1 wiel.','Op ten minste 2 wielen.','Op alle 4 wielen.'],a:1,u:'Een personenauto moet op ten minste twee wielen een parkeerrem hebben. De parkeerrem moet ook achteruit werken.',s:'prk'},
+{c:'rem',q:'Een personenauto uit 2010 haalt op de rollenbank een relatieve beremming van 50% bij een pedaalkracht van 480 N. Wat is uw beslissing?',o:['Goedkeur.','Afkeur, er is minimaal 52% nodig.','Goedkeur, want de pedaalkracht is lager dan 500 N.'],a:1,u:'Deze auto moet 5,2 m/s² halen. De relatieve beremming is de vertraging maal 10, dus 52% bij maximaal 500 N. 50% is te weinig.',s:'rem'},
+// ---- Stuur, assen, wielen en banden
+{c:'stuur',q:'Over welke breedte van het loopvlak geldt de minimale profieldiepte van 1,6 mm?',o:['Over de volle breedte.','Over ¾ van de loopvlakbreedte, in het midden.','Alleen in de middelste groef.'],a:1,u:'De meetbreedte is ¾ van de loopvlakbreedte, symmetrisch om het midden van de band.',s:'band'},
+{c:'stuur',q:'Een band heeft maat 205/55 R16. Hoe breed is de zone waarin u de profieldiepte meet ongeveer?',o:['Ongeveer 205 mm.','Ongeveer 154 mm.','Ongeveer 116 mm.'],a:2,u:'Loopvlakbreedte = maat min 50 mm = 155 mm. De meetbreedte is ¾ daarvan, ongeveer 116 mm.',s:'band'},
+{c:'stuur',q:'Op de flank van een band is een beschadiging waarin het karkas zichtbaar is. Wat is uw beslissing?',o:['Afkeur.','Goedkeur, als de band de lucht houdt.','Adviespunt AC1.'],a:0,u:'Banden mogen geen beschadigingen vertonen waarbij het karkas zichtbaar is.',s:'band'},
+{c:'stuur',q:'Een band heeft een uitstulping (bobbel) op de flank. Wat is uw beslissing?',o:['Goedkeur, zolang het karkas niet zichtbaar is.','Afkeur, uitstulpingen zijn niet toegestaan.','Adviespunt AC1.'],a:1,u:'Uitstulpingen in een band zijn niet toegestaan.',s:'band'},
+{c:'stuur',q:'Een lekke band is vakkundig gerepareerd met een prop. Wat is uw beslissing?',o:['Afkeur, gerepareerde banden zijn niet toegestaan.','Goedkeur, een goed gerepareerde band mag worden goedgekeurd.','Adviespunt AC1.'],a:1,u:'Een goed gerepareerde band mag worden goedgekeurd. Eventuele kit verwijdert u eerst om de schade te beoordelen.',s:'band'},
+{c:'stuur',q:'Een personenautoband is nageprofileerd. Op de band staat niet "regroovable". Wat is uw beslissing?',o:['Goedkeur, als er 1,6 mm profiel is.','Afkeur.','Adviespunt AC1.'],a:1,u:'Naprofileren is niet toegestaan, tenzij de band de vermelding "regroovable" of het symbool daarvoor heeft.',s:'band'},
+{c:'stuur',q:'Op de vooras zitten links een 195/65 R15 en rechts een 205/55 R16 op een andere velg. Wat is uw beslissing?',o:['Goedkeur, als beide banden voldoende profiel hebben.','Afkeur, banden op één as moeten dezelfde maataanduiding hebben.','Goedkeur, als het om een reservewiel gaat.'],a:1,u:'Banden op één as moeten dezelfde maataanduiding hebben. Bij de periodieke keuring is ook een noodwiel met afwijkende maat niet toegestaan.',s:'band'},
+{c:'stuur',q:'Er is geen voorschrift van de fabrikant bekend. U meet op de achteras links 2,2 bar en rechts 2,6 bar. Wat is uw beslissing?',o:['Goedkeur.','Afkeur, het verschil op één as mag maximaal 0,3 bar zijn.','Adviespunt AC1.'],a:1,u:'Zonder voorschrift moeten banden op één as een gelijke spanning hebben, met maximaal 0,3 bar verschil.',s:'band'},
+{c:'stuur',q:'Wat is de maximale axiale speling van een wiellager bij een vrijdragende achteras, als het werkplaatshandboek niets anders aangeeft?',o:['0,5 mm.','1,0 mm.','1,5 mm.'],a:0,u:'Bij vrijdragende achterassen is de axiale beweging maximaal 0,5 mm, tenzij het werkplaatshandboek hogere waarden toestaat.',s:'wl'},
+{c:'stuur',q:'U meet aan een fuseepen 1,2 mm radiale slijtagespeling in het bovenste en 1,0 mm in het onderste draaipunt. Wat is uw beslissing?',o:['Goedkeur, beide waarden zijn lager dan 1,5 mm.','Afkeur, samen is het 2,2 mm en dat is meer dan 2,0 mm.','Goedkeur, met adviespunt AC4.'],a:1,u:'Per draaipunt mag de radiale slijtagespeling 1,5 mm zijn, maar in beide draaipunten samen maximaal 2,0 mm.',s:'fusee'},
+{c:'stuur',q:'Bij een draagarmrubber (geen kogelgewricht) meet u in de belastingsrichting 1,4 mm speling, zonder het rubber mee te rekenen. Wat is uw beslissing?',o:['Goedkeur, rubbers mogen veren.','Afkeur, het maximum is 1,0 mm.','Goedkeur, het maximum is 1,5 mm.'],a:1,u:'Bij overige draaipunten mag de speling in de belastingsrichting niet meer zijn dan 1,0 mm, zonder het rubber mee te rekenen.',s:'fusee'},
+{c:'stuur',q:'De stofhoes van een aandrijfas is ingescheurd en dicht niet meer af. Er komt vet uit. Wat is uw beslissing?',o:['Goedkeur, de aandrijfas werkt nog.','Adviespunt AC4.','Afkeur.'],a:2,u:'Stofhoezen van aandrijfassen moeten deugdelijk zijn bevestigd en mogen niet zo beschadigd zijn dat ze niet meer afdichten.',s:'aandr'},
+{c:'stuur',q:'Een flexibele koppeling in de aandrijfas is volledig doorgescheurd, maar de as blijft op zijn plaats. Wat is uw beslissing?',o:['Afkeur.','Goedkeur, dit is toegestaan zolang de aandrijfas op zijn plaats blijft.','Adviespunt AC4.'],a:1,u:'Een volledig doorgescheurde flexibele koppeling in de aandrijving is toegestaan, mits de aandrijfas op zijn plaats blijft.',s:'aandr'},
+{c:'stuur',q:'Een schroefveer is aan het onderste uiteinde afgebroken. Wat is uw beslissing?',o:['Afkeur.','Goedkeur, als de veer nog in de veerschotel ligt.','Adviespunt AC2.'],a:0,u:'Onderdelen van het veersysteem mogen geen breuken of scheuren vertonen.',s:'veer'},
+{c:'stuur',q:'Het aanslagrubber (stootblok) van een schokdemper ontbreekt. Wat is uw beslissing?',o:['Afkeur.','Adviespunt AC2.','Een ontbrekend of beschadigd stootblok is geen afkeurpunt.'],a:2,u:'Een ontbrekend of beschadigd stootblok is geen afkeurpunt.',s:'veer'},
+{c:'stuur',q:'Een veerschotel is doorgeroest. De klant vraagt of u er een plaatje op kunt lassen. Wat geldt?',o:['Lassen is toegestaan als het vakkundig gebeurt.','Een doorgeroeste veerschotel moet volledig worden vervangen, niet gerepareerd.','Een veerschotel valt niet onder de APK.'],a:1,u:'Een doorgeroeste veerschotel mag niet worden gerepareerd, maar moet volledig worden vervangen.',s:'veer'},
+{c:'stuur',q:'U meet de trekhaakkogel van een personenauto: 48,7 mm. Wat is uw beslissing?',o:['Goedkeur, het minimum is 48,0 mm.','Afkeur, het minimum is 49,0 mm.','Goedkeur, met een opmerking.'],a:1,u:'De koppelingskogel van een personenauto moet minimaal 49,0 mm zijn. De slijtage is meestal het grootst schuin aan de bovenkant, in de lengterichting.',s:'koppel'},
+// ---- Verlichting en signalen
+{c:'licht',q:'Het derde remlicht van een auto uit 2010 geeft ambergeel licht. Wat is uw beslissing?',o:['Goedkeur, remlichten mogen rood of ambergeel zijn.','Afkeur, het derde remlicht moet rood zijn.','Goedkeur, het derde remlicht is optioneel.'],a:1,u:'Remlichten mogen rood of ambergeel zijn, maar het derde remlicht moet rood zijn.',s:'kleur'},
+{c:'licht',q:'Een zijrichtingaanwijzer geeft wit licht. Wat is uw beslissing?',o:['Goedkeur, richtingaanwijzers mogen naar voren wit zijn.','Afkeur, zijrichtingaanwijzers zijn altijd ambergeel.','Goedkeur, als hij knippert.'],a:1,u:'Richtingaanwijzers naar voren mogen ambergeel of wit zijn, naar achteren ambergeel of rood. Zijrichtingaanwijzers zijn altijd ambergeel.',s:'kleur'},
+{c:'licht',q:'Van een LED-achterlicht met veel kleine lichtbronnen is ongeveer 40% van het lichtoppervlak uitgevallen. Wat is uw beslissing?',o:['Goedkeur, het licht is nog zichtbaar.','Afkeur, het lichtoppervlak mag niet meer dan 25% afnemen.','Adviespunt.'],a:1,u:'Bij lichten met meerdere lichtbronnen mag het lichtoppervlak door defecte bronnen niet meer dan 25% afnemen.',s:'werk'},
+{c:'licht',q:'Een achterlichtglas heeft een barst waardoor wit licht naar achteren straalt. Wat is uw beslissing?',o:['Goedkeur, als het rode licht werkt.','Afkeur.','Goedkeur, met een opmerking.'],a:1,u:'Achterlichten mogen geen barsten of gaten hebben waardoor wit licht naar achteren straalt.',s:'werk'},
+{c:'licht',q:'Op de koplampen is getinte folie geplakt. De lampen werken goed. Wat is uw beslissing?',o:['Goedkeur.','Afkeur, lampglazen mogen niet bespoten, geverfd of beplakt zijn.','Goedkeur, als de afstelling klopt.'],a:1,u:'Lampglazen mogen niet bespoten, geverfd of beplakt zijn.',s:'werk'},
+{c:'licht',q:'Het linker xenon-dimlicht doet er veel langer over dan het rechter om op te lichten. Wat is uw beslissing?',o:['Goedkeur, xenon heeft altijd opstarttijd.','Afkeur, een extreem lange opstarttijd is een afkeurpunt.','Geen APK-punt.'],a:1,u:'Een extreem lange opstarttijd van xenon-dimlicht is een afkeurpunt. Links en rechts moeten ongeveer gelijk opstarten.',s:'werk'},
+{c:'licht',q:'De koplamphoogteregeling vanaf de bestuurdersplaats werkt niet. Wat is uw beslissing?',o:['Afkeur, als de regeling vanaf de bestuurdersplaats kan, moet die werken.','Goedkeur, de afstelling is in orde.','Geen APK-punt.'],a:0,u:'Als de dimlichtafstelling vanaf de bestuurdersstoel kan worden bediend, moet die werken.',s:'werk'},
+{c:'licht',q:'Een personenauto uit 2004 heeft geen zijrichtingaanwijzers. Wat is uw beslissing?',o:['Goedkeur, ze zijn niet verplicht.','Afkeur, bij ingebruikname na 31 december 1997 is per zijde een zijrichtingaanwijzer verplicht.','Goedkeur, als de voorste richtingaanwijzers zijdelings zichtbaar zijn.'],a:1,u:'Bij ingebruikname na 31 december 1997 zijn zijrichtingaanwijzers (één per zijde) en waarschuwingsknipperlichten verplicht.',s:'licht'},
+{c:'licht',q:'Een personenauto heeft een hoorn die een melodie met wisselende tonen speelt. Wat is uw beslissing?',o:['Goedkeur, als hij hard genoeg is.','Afkeur, een personenauto moet een hoorn met vaste toonhoogte hebben.','Geen APK-punt.'],a:1,u:'Een personenauto moet een goed werkende hoorn met vaste toonhoogte hebben. Alleen bepaalde hulpdiensten mogen een tweetonige hoorn voeren.',s:'claxon'},
+// ---- Carrosserie, ruiten en roest
+{c:'roest',q:'Een dorpel (6E) is over 30% van de doorsnede doorgeroest. Wat is uw beslissing?',o:['Afkeur, 3,0E.','Goedkeur, 1,8E, met adviespunt AC3.','Goedkeur, 1,8E, zonder vermelding.'],a:1,u:'Een dorpel heeft gradatie 6E. 30% van 6E is 1,8E: goedkeur, met AC3 (1,5 tot en met 2,0E).',s:'annex1'},
+{c:'roest',q:'Een frontlangsbalk (8E) is over 25% van de doorsnede doorgeroest. Wat is uw beslissing?',o:['Goedkeur, 2,0E, met adviespunt AC3.','Afkeur, 2,0E.','Goedkeur, 1,5E.'],a:0,u:'25% van 8E is precies 2,0E. Het maximum is 2E, dus goedkeur met AC3.',s:'annex1'},
+{c:'roest',q:'Welke roestschadegradatie hebben de scharnieren van een portier waaraan de autogordel is bevestigd?',o:['4E.','6E.','8E.'],a:2,u:'Deurscharnieren hebben per deur 6E, maar 8E als de autogordel aan de deur is bevestigd.',s:'annex1'},
+{c:'roest',q:'Eén bevestigingsbout van het stuurhuis heeft 20% roestschade. Wat is uw beslissing?',o:['Afkeur, aan het stuurhuis mag geen roest zitten.','Goedkeur, 1,6E.','Afkeur, 2,4E.'],a:1,u:'De stuurhuisbevestiging heeft per bout 8E. 20% van 8E is 1,6E: goedkeur, met AC3.',s:'annex1'},
+{c:'roest',q:'Een bevestigingspunt van het subframe (6E) heeft 40% roestschade. Wat is uw beslissing?',o:['Goedkeur, 2,4E.','Afkeur, 2,4E is meer dan 2E.','Afkeur, 3,2E.'],a:1,u:'Subframebevestiging per punt is 6E. 40% van 6E is 2,4E, dat is meer dan het maximum van 2E.',s:'annex1'},
+{c:'roest',q:'In het directe gezichtsveld van de bestuurder zit een steenslagbeschadiging die niet binnen een cirkel van 20 mm past. Wat is uw beslissing?',o:['Afkeur.','Goedkeur, tot 50 mm is toegestaan.','Goedkeur, als de ruit niet lekt.'],a:0,u:'In het directe gezichtsveld moet een beschadiging binnen een cirkel van 20 mm passen. In het indirecte gezichtsveld is dat 50 mm.',s:'ruit'},
+{c:'roest',q:'In het indirecte gezichtsveld (rechts) zit een beschadiging die binnen een cirkel van 40 mm past. Wat is uw beslissing?',o:['Afkeur, het maximum is 20 mm.','Goedkeur, in het indirecte gezichtsveld geldt 50 mm.','Afkeur, er mag geen beschadiging zijn.'],a:1,u:'In het indirecte gezichtsveld moet een beschadiging binnen een cirkel van 50 mm passen.',s:'ruit'},
+{c:'roest',q:'Bij een sterscheur in de voorruit lopen drie scheuren buiten de cirkel van 20 mm. Wat is uw beslissing?',o:['Goedkeur, de ster past in de cirkel.','Afkeur, dit geldt als een vertakte scheur.','Goedkeur, als het buiten het veegveld is.'],a:1,u:'Een sterscheur telt als enkelvoudig als maximaal 2 scheuren buiten de cirkel lopen. Bij drie of meer is het een vertakte scheur: afkeur.',s:'ruit'},
+{c:'roest',q:'Hoeveel licht moet de voorruit minimaal doorlaten?',o:['55%.','70%.','75%.'],a:0,u:'De voorruit en de zijruiten naast de bestuurder moeten minimaal 55% van het licht doorlaten.',s:'ruit'},
+{c:'roest',q:'Bij een personenauto uit 2012 ontbreekt de rechterbuitenspiegel. Wat is uw beslissing?',o:['Goedkeur, als de binnenspiegel voldoende zicht geeft.','Afkeur, na 25 januari 2010 zijn linker-, rechter- en binnenspiegel verplicht.','Goedkeur, de rechterspiegel is nooit verplicht.'],a:1,u:'Auto\'s in gebruik genomen na 25 januari 2010 moeten een linker- en rechterbuitenspiegel en een binnenspiegel hebben.',s:'spieg'},
+{c:'roest',q:'Een personenauto uit 2005 heeft geen rechterbuitenspiegel. De binnenspiegel geeft goed zicht naar achteren. Wat is uw beslissing?',o:['Goedkeur.','Afkeur, een rechterbuitenspiegel is altijd verplicht.','Goedkeur, met een opmerking.'],a:0,u:'Vóór 26 januari 2010: verplicht zijn een linkerbuitenspiegel en een binnenspiegel. Rechts is alleen nodig als de binnenspiegel onvoldoende zicht naar achteren geeft.',s:'spieg'},
+{c:'roest',q:'Het glas van de linkerbuitenspiegel is gebroken. Wat is uw beslissing?',o:['Goedkeur, als u er nog iets in ziet.','Afkeur.','Adviespunt.'],a:1,u:'Het glas van de verplichte spiegels mag geen breuk vertonen en niet ernstig verweerd zijn.',s:'spieg'},
+{c:'roest',q:'Een personenauto uit 1995 heeft op de achterbank geen veiligheidsgordels. Wat is uw beslissing?',o:['Goedkeur, achtergordels zijn pas verplicht vanaf 2000.','Afkeur, na 1989 zijn gordels verplicht op alle voorwaarts gerichte zitplaatsen.','Goedkeur, alleen voorin zijn gordels verplicht.'],a:1,u:'Bij ingebruikname na 31 december 1989 (en vóór 1 oktober 2000) zijn gordels verplicht op alle voorwaarts gerichte zitplaatsen.',s:'gordel'},
+{c:'roest',q:'Een veiligheidsgordel is ingekort en weer aan elkaar genaaid. Wat is uw beslissing?',o:['Goedkeur, als de naad stevig is.','Afkeur, een gerepareerde, ingekorte of verlengde gordel is niet toegestaan.','Goedkeur, met een opmerking.'],a:1,u:'Een gerepareerde, ingekorte of verlengde gordel is niet toegestaan.',s:'gordel'},
+{c:'roest',q:'De ruitenwisser werkt alleen nog in de intervalstand. Wat is uw beslissing?',o:['Goedkeur, de wisser werkt.','Afkeur, er moet minstens één stand werken die geen intervalstand is.','Adviespunt.'],a:1,u:'Bij de keuring volstaat het als minstens één stand werkt die geen intervalstand is.',s:'wis'},
+{c:'roest',q:'De ruitenwissers stoppen na uitschakelen midden op de ruit en gaan niet terug naar de nulstand. Wat is uw beslissing?',o:['Goedkeur, ze wissen goed.','Afkeur.','Geen APK-punt.'],a:1,u:'Eindigt de installatie niet automatisch in de nulstand, dan is dat een afkeurpunt.',s:'wis'}
+];
+Q.forEach((x,i)=>{x.id=i;const k=i%3;if(k){x.o=x.o.slice(k).concat(x.o.slice(0,k));x.a=(x.a-k+3)%3}});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L='ABC',RONDE=20,EXAM=36;
+const KEY='apk-oefen-v1';
+let hist=[];
+try{hist=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){hist=[]}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(hist.slice(0,8)))}catch(e){}};
+const $=id=>document.getElementById(id);
+const SKEY='apk-stats-v1',RKEY='apk-ronde-v1';
+let ST={};try{ST=JSON.parse(localStorage.getItem(SKEY)||'{}')||{}}catch(e){ST={}}
+const saveST=()=>{try{localStorage.setItem(SKEY,JSON.stringify(ST))}catch(e){}};
+const mark=(q,ok)=>{ST[q.id]=ok?1:0;saveST()};
+const wrongIds=()=>Q.filter(q=>ST[q.id]===0).map(q=>q.id);
+function renderStats(){
+  const good=Q.filter(q=>ST[q.id]===1).length;
+  $('mnum').textContent=good;$('mtot').textContent=`van de ${Q.length} vragen goed beantwoord`;$('mbar').style.width=(good/Q.length*100)+'%';
+  $('mini').innerHTML=CATS.map(([k,n])=>{const qs=Q.filter(q=>q.c===k),ok=qs.filter(q=>ST[q.id]===1).length;return `<div><span>${esc(n)}</span><i><span style="width:${ok/qs.length*100}%"></span></i><em>${ok}/${qs.length}</em></div>`}).join('');
+  const w=wrongIds().length,b=$('redo');b.disabled=!w;b.textContent=w?`Oefen je ${w} foute ${w===1?'vraag':'vragen'}`:'Nog geen foute vragen om te herhalen';
+}
+const persist=()=>{try{if(!S||S.done)localStorage.removeItem(RKEY);else localStorage.setItem(RKEY,JSON.stringify({...S,qs:S.qs.map(q=>q.id)}))}catch(e){}};
+const stage=$('stage');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let S=null,timer=null,cat='all';
+const grade=(g,n)=>{const c=Math.ceil(n*0.7);const v=g>=c?5.5+4.5*(g-c)/Math.max(1,n-c):1+4.5*g/c;return Math.round(v*10)/10};
+const nl=v=>v.toFixed(1).replace('.',',');
+const catName=k=>(CATS.find(c=>c[0]===k)||['',''])[1];
+function renderTopics(){
+  const rows=[['all','Alle onderwerpen',Q.length]].concat(CATS.map(([k,n])=>[k,n,Q.filter(x=>x.c===k).length]));
+  $('topics').innerHTML=rows.map(([k,n,c])=>`<button class="chip" data-k="${k}" aria-pressed="${k===cat}">${esc(n)} <span class="note" style="color:inherit;opacity:.75">${c}</span></button>`).join('');
+}
+function renderHist(){
+  $('hist').innerHTML=hist.length?hist.map(h=>`<li>${esc(h.t)}<span>${esc(h.c)} · ${h.g}/${h.n}</span></li>`).join(''):'<li class="note">Nog geen resultaten. Maak je eerste ronde af.</li>';
+}
+function start(mode){
+  clearInterval(timer);
+  const exam=mode==='examen',redo=mode==='redo';
+  let qs;
+  if(exam){
+    const per={};CATS.forEach(([k])=>per[k]=shuffle(Q.filter(x=>x.c===k)));
+    qs=[];let i=0;while(qs.length<EXAM&&i<1000){const k=CATS[i%CATS.length][0];if(per[k].length)qs.push(per[k].shift());i++}
+    qs=shuffle(qs);
+  }else if(redo)qs=shuffle(Q.filter(q=>ST[q.id]===0)).slice(0,RONDE);
+  else qs=shuffle(cat==='all'?Q:Q.filter(x=>x.c===cat)).slice(0,RONDE);
+  if(!qs.length)qs=shuffle(Q).slice(0,RONDE);
+  S={mode,exam,redo,qs,i:0,ans:Array(qs.length).fill(null),flag:Array(qs.length).fill(false),end:exam?Date.now()+60*60*1000:0,done:false,cat};
+  $('m-oefen').setAttribute('aria-pressed',!exam);$('m-examen').setAttribute('aria-pressed',exam);
+  $('newbox').hidden=exam;$('examinfo').hidden=!exam;
+  if(exam)timer=setInterval(tick,1000);
+  render();
+}
+function resume(){
+  let r=null;try{r=JSON.parse(localStorage.getItem(RKEY)||'null')}catch(e){}
+  if(!r||!Array.isArray(r.qs)||r.qs.some(i=>!Q[i]))return false;
+  if(r.exam&&r.end<=Date.now())return false;
+  S={...r,qs:r.qs.map(i=>Q[i]),flag:r.flag||r.qs.map(()=>false)};
+  $('m-oefen').setAttribute('aria-pressed',!S.exam);$('m-examen').setAttribute('aria-pressed',S.exam);
+  $('newbox').hidden=S.exam;$('examinfo').hidden=!S.exam;
+  if(S.exam)timer=setInterval(tick,1000);
+  render();return true;
+}
+function tick(){
+  const el=$('timer');const left=Math.max(0,S.end-Date.now());
+  if(el){const m=Math.floor(left/60000),s=Math.floor(left/1000)%60;el.textContent=`${m}:${String(s).padStart(2,'0')} over`;el.classList.toggle('low',left<5*60000)}
+  if(left<=0)finish();
+}
+function render(){
+  if(S.done)return renderResult();
+  const x=S.qs[S.i],a=S.ans[S.i],show=!S.exam&&a!==null,n=S.qs.length;
+  const g=S.qs.filter((q,k)=>S.ans[k]===q.a).length,f=S.ans.filter((v,k)=>v!==null&&v!==S.qs[k].a).length;
+  const answered=S.ans.filter(v=>v!==null).length;
+  const opts=x.o.map((t,k)=>{let cl='opt',mk='';if(show){if(k===x.a){cl+=' ok';mk='Juist'}else if(k===a){cl+=' bad';mk='Jouw antwoord'}else cl+=' dim'}else if(k===a)cl+=' sel';
+    return `<button class="${cl}" data-o="${k}" ${show?'disabled':''}><span class="l">${L[k]}</span><span>${esc(t)}</span><span class="mk">${mk}</span></button>`}).join('');
+  const fb=show?`<div class="fb ${a===x.a?'ok':'bad'}"><h3>${a===x.a?'Goed!':'Helaas, het juiste antwoord is '+L[x.a]}</h3><p>${esc(x.u)}</p><p class="note">Bron: <a href="${SRC[x.s]}">RDW APK-handboek</a></p>${a!==x.a?'<p class="tip"><b>Tip:</b><span>Deze vraag komt terug als je "Oefen je foute vragen" kiest.</span></p>':''}</div>`:'';
+  const cells=S.qs.map((q,k)=>{let cl='cell';if(k===S.i)cl+=' cur';if(S.exam&&S.flag[k])cl+=' fl';if(S.ans[k]!==null)cl+=S.exam?' done':(S.ans[k]===q.a?' ok':' bad');return `<button class="${cl}" data-j="${k}" aria-label="Vraag ${k+1}">${k+1}</button>`}).join('');
+  const last=S.i===n-1;
+  const right=S.exam?`<button class="flag" id="flag" aria-pressed="${!!S.flag[S.i]}">${S.flag[S.i]?'Gemarkeerd':'Markeer voor later'}</button><span class="timer" id="timer"></span>`:`<span class="score"><span class="g">${g} goed</span><span class="f">${f} fout</span></span>`;
+  const nextBtn=last?`<button class="btn pri" id="fin">${S.exam?'Examen inleveren':'Bekijk je cijfer'}</button>`:`<button class="btn pri" id="next">Volgende vraag</button>`;
+  stage.innerHTML=`<article class="card">
+    <div class="prog" aria-hidden="true"><span style="width:${answered/n*100}%"></span></div>
+    <div class="meta"><span class="num">Vraag ${S.i+1} / ${n}</span><span class="tag">${esc(catName(x.c))}</span>${S.redo?'<span class="rtag">Herhaling</span>':''}${right}</div>
+    <p class="q">${esc(x.q)}</p>${x.data?`<div class="data">${esc(x.data)}</div>`:''}
+    <div class="opts">${opts}</div>${fb}
+    <div class="nav"><button class="btn" id="prev" ${S.i===0?'disabled':''}>Vorige</button>
+      <span class="keys">Toets A, B of C om te antwoorden</span>${nextBtn}</div>
+    <div class="strip">${cells}</div></article>`;
+  if(S.exam)tick();
+  persist();
+}
+function finish(){
+  clearInterval(timer);S.done=true;
+  if(S.exam){S.qs.forEach((q,k)=>{if(S.ans[k]!==null)mark(q,S.ans[k]===q.a)});renderStats()}
+  persist();
+  const g=S.qs.filter((q,k)=>S.ans[k]===q.a).length,n=S.qs.length;
+  const t=new Date();
+  hist.unshift({t:(S.exam?'Proefexamen':S.redo?'Herhaalronde':'Oefenronde')+' '+t.getDate()+'-'+(t.getMonth()+1),g,n,c:nl(grade(g,n))});save();renderHist();
+  render();window.scrollTo({top:stage.getBoundingClientRect().top+scrollY-16});
+}
+function renderResult(){
+  const n=S.qs.length,g=S.qs.filter((q,k)=>S.ans[k]===q.a).length,c=grade(g,n),need=Math.ceil(n*.7),pass=c>=5.5;
+  const by=CATS.map(([k,name])=>{const idx=S.qs.map((q,i)=>i).filter(i=>S.qs[i].c===k);const ok=idx.filter(i=>S.ans[i]===S.qs[i].a).length;return [name,ok,idx.length]}).filter(r=>r[2]);
+  const wrong=S.qs.map((q,i)=>[q,S.ans[i]]).filter(([q,a])=>a!==q.a);
+  stage.innerHTML=`<article class="card">
+    <div class="res">
+      <div class="ring" style="--p:${Math.round(g/n*100)};--c:${pass?'var(--ok)':'var(--bad)'}"><div><span><b>${nl(c)}</b><small>cijfer</small></span></div></div>
+      <div><h2 style="font-size:clamp(30px,4vw,42px)">${S.exam?'Proefexamen':'Oefenronde'} afgerond</h2>
+        <span class="verdict" style="background:${pass?'var(--ok)':'var(--bad)'}">${pass?'Voldoende':'Nog niet voldoende'}</span>
+        <div class="figs"><div><b>${g} / ${n}</b>goed</div><div><b>${Math.round(g/n*100)}%</b>score</div><div><b>${need}</b>nodig voor 5,5</div></div></div>
+    </div>
+    <h3 class="sec" style="font-size:24px">Per onderwerp</h3>
+    <div class="bars">${by.map(([nm,ok,t])=>`<div class="bar"><span>${esc(nm)}</span><i><span style="width:${t?ok/t*100:0}%"></span></i><em>${ok}/${t}</em></div>`).join('')}</div>
+    <div class="nav"><button class="btn pri" id="again">${S.exam?'Nieuw proefexamen':'Nog een ronde van 20'}</button><button class="btn" id="other">${S.exam?'Naar oefenen':'Proefexamen starten'}</button>${wrongIds().length?`<button class="btn yel" id="redo2">Oefen je ${wrongIds().length} foute vragen</button>`:''}</div>
+  </article>
+  ${wrong.length?`<h2 class="sec">Nakijken: ${wrong.length} ${wrong.length===1?'vraag':'vragen'} fout</h2>
+  <div class="review">${wrong.map(([q,a])=>`<div class="rv"><p style="font-weight:600;margin-bottom:8px">${esc(q.q)}</p>
+    <p style="color:var(--bad)">Jouw antwoord: ${a===null?'niet beantwoord':L[a]+'. '+esc(q.o[a])}</p>
+    <p style="color:var(--ok)">Juist: ${L[q.a]}. ${esc(q.o[q.a])}</p>
+    <p class="note" style="margin-top:6px">${esc(q.u)} <a href="${SRC[q.s]}">Bron</a></p></div>`).join('')}</div>`:`<p class="sec" style="font-size:20px">Alles goed. Knap gedaan!</p>`}`;
+}
+stage.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||!S)return;
+  if(b.dataset.o!==undefined){if(!S.exam&&S.ans[S.i]!==null)return;S.ans[S.i]=+b.dataset.o;if(!S.exam){mark(S.qs[S.i],S.ans[S.i]===S.qs[S.i].a);renderStats()}render();if(!S.exam&&innerWidth<900){const f=stage.querySelector('.fb');f&&f.scrollIntoView({behavior:'smooth',block:'nearest'})}return}
+  if(b.id==='flag'){S.flag[S.i]=!S.flag[S.i];render();return}
+  if(b.dataset.j!==undefined){S.i=+b.dataset.j;render();return}
+  if(b.id==='prev'&&S.i>0){S.i--;render()}
+  else if(b.id==='next'){S.i++;render()}
+  else if(b.id==='fin'){const open=S.ans.filter(v=>v===null).length;if((open||S.flag.some(Boolean))&&!b.dataset.sure){b.dataset.sure='1';const fl=S.flag.filter(Boolean).length;b.textContent=`Nog ${open} open${fl?`, ${fl} gemarkeerd`:''}. Toch inleveren?`;return}finish()}
+  else if(b.id==='again')start(S.mode);
+  else if(b.id==='redo2')start('redo');
+  else if(b.id==='other')start(S.exam?'oefen':'examen');
+});
+document.addEventListener('keydown',e=>{
+  if(!S||S.done||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key.toUpperCase();
+  if(L.includes(k)){const b=stage.querySelector(`[data-o="${L.indexOf(k)}"]`);if(b&&!b.disabled)b.click()}
+  else if((e.key==='ArrowRight'||e.key==='Enter')&&S.i<S.qs.length-1&&(S.exam||S.ans[S.i]!==null||e.key==='ArrowRight')){e.preventDefault();S.i++;render()}
+  else if(e.key==='ArrowLeft'&&S.i>0){S.i--;render()}
+});
+$('topics').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.k;renderTopics()});
+$('go').addEventListener('click',()=>{start('oefen');stage.scrollIntoView({behavior:'smooth',block:'start'})});
+$('toOefen').addEventListener('click',()=>start('oefen'));
+$('m-oefen').addEventListener('click',()=>start('oefen'));
+$('m-examen').addEventListener('click',()=>start('examen'));
+$('redo').addEventListener('click',()=>{start('redo');stage.scrollIntoView({behavior:'smooth',block:'start'})});
+renderTopics();renderHist();renderStats();if(!resume())start('oefen');
+}
+</script>
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
+</body>
+</html>
